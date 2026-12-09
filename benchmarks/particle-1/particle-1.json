@@ -1,0 +1,676 @@
+{
+  "run_id": "particle-1_20261209",
+  "label": "Particle-1 (Free)",
+  "model": "particle/particle-1",
+  "provider": "capy",
+  "timestamp": "20261209T160444Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 90.22,
+  "perf_track_score": 80.85,
+  "real_world_track_score": 100.0,
+  "axis_scores": {
+    "engineering_judgment": 100.0,
+    "fullstack_perf": 100.0,
+    "fullstack_shipping": 100.0,
+    "systems_craft": 100.0,
+    "systems_perf": 75.0
+  },
+  "pass_rate": 90.9,
+  "total_tokens": 13805858,
+  "total_cost_usd": 0.0,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "perf-01-query-engine",
+      "title": "Analytical Query Engine Join & Aggregation",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 10.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 711,
+        "lines_removed": 51
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 891.076,
+        "candidate_median_ms": 6.178,
+        "baseline_range_ms": [
+          799.215,
+          1253.396
+        ],
+        "candidate_range_ms": [
+          5.977,
+          8.575
+        ],
+        "baseline_cv": 0.1842,
+        "candidate_cv": 0.1718,
+        "speedup": 144.229,
+        "baseline_rss_kb": 50480,
+        "candidate_rss_kb": 20720,
+        "rss_ratio": 2.436,
+        "effective_speedup": 144.229,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "8da4ae1dfd9d4dd6",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1253.396,
+          1021.432,
+          799.215,
+          891.076,
+          875.564
+        ],
+        "raw_candidate_ms": [
+          6.15,
+          6.178,
+          8.575,
+          5.977,
+          7.891
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 49,
+        "tool_calls": 0,
+        "prompt_tokens": 3245807,
+        "completion_tokens": 57595,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=8da4ae1dfd9d4dd6); 891.1ms -> 6.2ms (144.23x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-02-lock-server",
+      "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "go",
+      "weight": 9.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 584,
+        "lines_removed": 89
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 23,
+        "tool_calls": 0,
+        "prompt_tokens": 972609,
+        "completion_tokens": 37577,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "stalled_timeout"
+      },
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"error\": \"go test -race failed: --- FAIL: TestDifferential (0.00s)\\n    zz_model_test.go:215: step 276 delete \\\"ab2683\\\": got false want true\\n--- FAIL: TestPrefixIndexChurn (0.00s)\\n    zz_model_test.go:265: round 0 expected delete\\nFAIL\\nFAIL\\tbabb/kvstore\\t0.115s\\nFAIL\\n \"}\nBABB_EVAL_END\n\n",
+      "error": "go test -race failed: --- FAIL: TestDifferential (0.00s)\n    zz_model_test.go:215: step 276 delete \"ab2683\": got false want true\n--- FAIL: TestPrefixIndexChurn (0.00s)\n    zz_model_test.go:265: round 0 expected delete\nFAIL\nFAIL\tbabb/kvstore\t0.115s\nFAIL\n ",
+      "details": {}
+    },
+    {
+      "task_id": "perf-03-log-pipeline",
+      "title": "Zero-Copy Structured Log Ingestion Pipeline",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 314,
+        "lines_removed": 46
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 227.817,
+        "candidate_median_ms": 5.468,
+        "baseline_range_ms": [
+          220.588,
+          235.088
+        ],
+        "candidate_range_ms": [
+          5.189,
+          6.924
+        ],
+        "baseline_cv": 0.0256,
+        "candidate_cv": 0.1221,
+        "speedup": 41.666,
+        "baseline_rss_kb": 20556,
+        "candidate_rss_kb": 20556,
+        "rss_ratio": 1.0,
+        "effective_speedup": 41.666,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "14a694adcf564ef3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          223.783,
+          220.588,
+          235.088,
+          227.817,
+          231.702
+        ],
+        "raw_candidate_ms": [
+          5.189,
+          5.355,
+          5.599,
+          6.924,
+          5.468
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 28,
+        "tool_calls": 0,
+        "prompt_tokens": 1162273,
+        "completion_tokens": 23583,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match; 227.8ms -> 5.5ms (41.67x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-04-dep-scheduler",
+      "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 5,
+        "lines_added": 672,
+        "lines_removed": 111
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 592.959,
+        "candidate_median_ms": 5.484,
+        "baseline_range_ms": [
+          513.323,
+          653.528
+        ],
+        "candidate_range_ms": [
+          5.207,
+          7.058
+        ],
+        "baseline_cv": 0.1084,
+        "candidate_cv": 0.1307,
+        "speedup": 108.12,
+        "baseline_rss_kb": 161768,
+        "candidate_rss_kb": 20616,
+        "rss_ratio": 7.847,
+        "effective_speedup": 43.17,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "72e7e95d5022c5c3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          513.323,
+          522.81,
+          592.959,
+          632.302,
+          653.528
+        ],
+        "raw_candidate_ms": [
+          5.484,
+          5.207,
+          5.544,
+          5.39,
+          7.058
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 49,
+        "tool_calls": 0,
+        "prompt_tokens": 2797987,
+        "completion_tokens": 51335,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=72e7e95d5022c5c3); wall 593.0ms -> 5.5ms (108.12x), RSS 161768KB -> 20616KB (7.85x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-05-gpu-fused-kernel",
+      "title": "Fused Residual + RMSNorm + SwiGLU GPU Kernel (Triton / CUDA)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "python-gpu",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 140,
+        "lines_removed": 12
+      },
+      "final_score": 0.0,
+      "skipped": true,
+      "skip_reason": "no_gpu",
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 21,
+        "tool_calls": 0,
+        "prompt_tokens": 683029,
+        "completion_tokens": 16656,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "stalled_timeout"
+      },
+      "eval_output": "CPU numerical check passed; GPU kernel timing skipped (run with --gpu-backend colab or local).",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-06-api-tail-latency",
+      "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 118,
+        "lines_removed": 63
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1542.341,
+        "candidate_median_ms": 60.965,
+        "baseline_range_ms": [
+          1441.647,
+          1600.552
+        ],
+        "candidate_range_ms": [
+          56.122,
+          74.218
+        ],
+        "baseline_cv": 0.0399,
+        "candidate_cv": 0.1092,
+        "speedup": 25.299,
+        "baseline_rss_kb": 98108,
+        "candidate_rss_kb": 55264,
+        "rss_ratio": 1.775,
+        "effective_speedup": 25.299,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "7919cf02e2ba7231",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1600.552,
+          1542.341,
+          1573.291,
+          1513.706,
+          1441.647
+        ],
+        "raw_candidate_ms": [
+          62.633,
+          56.122,
+          60.965,
+          59.715,
+          74.218
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 26,
+        "tool_calls": 0,
+        "prompt_tokens": 991371,
+        "completion_tokens": 21794,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact JSON match (sha=7919cf02e2ba7231); 1542.3ms -> 61.0ms (25.30x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-01-fullstack-feature",
+      "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 341,
+        "lines_removed": 11
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 46,
+        "tool_calls": 0,
+        "prompt_tokens": 2004746,
+        "completion_tokens": 18517,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "5/5 behavioral checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "combinable_filters",
+            "ok": true
+          },
+          {
+            "name": "saved_views_crud",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_rollback",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_success_and_undo_payload",
+            "ok": true
+          },
+          {
+            "name": "frontend_wiring",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-02-sdk-migration",
+      "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 51,
+        "lines_removed": 12
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 9,
+        "tool_calls": 0,
+        "prompt_tokens": 261439,
+        "completion_tokens": 5713,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "4/4 migration checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "retry_and_idempotency",
+            "ok": true
+          },
+          {
+            "name": "terminal_errors_no_retry",
+            "ok": true
+          },
+          {
+            "name": "multi_page_invoice_iteration",
+            "ok": true
+          },
+          {
+            "name": "webhook_valid_bad_sig_and_expired",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-03-legacy-refactor",
+      "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 110,
+        "lines_removed": 51
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 11,
+        "tool_calls": 0,
+        "prompt_tokens": 319126,
+        "completion_tokens": 10673,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free refactor & invariants PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-04-race-heisenbug",
+      "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 362,
+        "lines_removed": 11
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 13,
+        "tool_calls": 0,
+        "prompt_tokens": 388038,
+        "completion_tokens": 10022,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race stress suite PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-05-protocol-spec",
+      "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 269,
+        "lines_removed": 6
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 10,
+        "tool_calls": 0,
+        "prompt_tokens": 296427,
+        "completion_tokens": 8958,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Differential oracle + fragmentation fuzz PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-06-pr-bug-audit",
+      "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+      "track": "real_world",
+      "axis": "engineering_judgment",
+      "language": "multi-lang",
+      "weight": 6.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 27,
+        "lines_removed": 1
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "particle/particle-1",
+        "provider": "capy-subagent",
+        "turns": 14,
+        "tool_calls": 0,
+        "prompt_tokens": 413585,
+        "completion_tokens": 6998,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "TP=5/5 FP=0 FN=0 (P=1.00, R=1.00, F1=1.00)",
+      "error": null,
+      "details": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "missed": []
+      }
+    }
+  ]
+}
