@@ -1,0 +1,714 @@
+{
+  "run_id": "hy4-flash_20261209",
+  "label": "Hy4 Flash",
+  "model": "tencent/hy4-flash",
+  "provider": "capy",
+  "timestamp": "20261209T162111Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 91.3,
+  "perf_track_score": 100.0,
+  "real_world_track_score": 82.22,
+  "axis_scores": {
+    "engineering_judgment": 100.0,
+    "fullstack_perf": 100.0,
+    "fullstack_shipping": 100.0,
+    "systems_craft": 65.22,
+    "systems_perf": 100.0
+  },
+  "pass_rate": 90.9,
+  "total_tokens": 16402640,
+  "total_cost_usd": 0.18,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "perf-01-query-engine",
+      "title": "Analytical Query Engine Join & Aggregation",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 10.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 5,
+        "lines_added": 552,
+        "lines_removed": 55
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 756.879,
+        "candidate_median_ms": 7.057,
+        "baseline_range_ms": [
+          695.628,
+          864.93
+        ],
+        "candidate_range_ms": [
+          6.814,
+          10.396
+        ],
+        "baseline_cv": 0.0801,
+        "candidate_cv": 0.2194,
+        "speedup": 107.254,
+        "baseline_rss_kb": 50476,
+        "candidate_rss_kb": 20660,
+        "rss_ratio": 2.443,
+        "effective_speedup": 107.254,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "8da4ae1dfd9d4dd6",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          760.903,
+          695.628,
+          864.93,
+          751.444,
+          756.879
+        ],
+        "raw_candidate_ms": [
+          6.836,
+          6.814,
+          10.396,
+          9.953,
+          7.057
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 46,
+        "tool_calls": 0,
+        "prompt_tokens": 2526555,
+        "completion_tokens": 34126,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=8da4ae1dfd9d4dd6); 756.9ms -> 7.1ms (107.25x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-02-lock-server",
+      "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "go",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 442,
+        "lines_removed": 78
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 256.776,
+        "candidate_median_ms": 4.051,
+        "baseline_range_ms": [
+          254.595,
+          269.784
+        ],
+        "candidate_range_ms": [
+          2.852,
+          4.273
+        ],
+        "baseline_cv": 0.0242,
+        "candidate_cv": 0.151,
+        "speedup": 63.387,
+        "baseline_rss_kb": 16688,
+        "candidate_rss_kb": 16688,
+        "rss_ratio": 1.0,
+        "effective_speedup": 63.387,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "580d458e98e102b3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          254.595,
+          259.396,
+          269.784,
+          256.776,
+          254.951
+        ],
+        "raw_candidate_ms": [
+          4.211,
+          4.051,
+          3.822,
+          4.273,
+          2.852
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 65,
+        "tool_calls": 0,
+        "prompt_tokens": 4105905,
+        "completion_tokens": 46026,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free PASS; 256.8ms -> 4.1ms (63.39x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-03-log-pipeline",
+      "title": "Zero-Copy Structured Log Ingestion Pipeline",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 197,
+        "lines_removed": 40
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 208.52,
+        "candidate_median_ms": 10.981,
+        "baseline_range_ms": [
+          179.344,
+          219.62
+        ],
+        "candidate_range_ms": [
+          10.732,
+          15.908
+        ],
+        "baseline_cv": 0.0754,
+        "candidate_cv": 0.1865,
+        "speedup": 18.988,
+        "baseline_rss_kb": 20632,
+        "candidate_rss_kb": 20632,
+        "rss_ratio": 1.0,
+        "effective_speedup": 18.988,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "14a694adcf564ef3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          179.344,
+          196.949,
+          208.52,
+          219.62,
+          208.575
+        ],
+        "raw_candidate_ms": [
+          15.908,
+          11.191,
+          10.981,
+          10.732,
+          10.873
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 20,
+        "tool_calls": 0,
+        "prompt_tokens": 778259,
+        "completion_tokens": 19324,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match; 208.5ms -> 11.0ms (18.99x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-04-dep-scheduler",
+      "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 5,
+        "lines_added": 284,
+        "lines_removed": 93
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 395.721,
+        "candidate_median_ms": 5.246,
+        "baseline_range_ms": [
+          374.67,
+          420.908
+        ],
+        "candidate_range_ms": [
+          5.14,
+          5.369
+        ],
+        "baseline_cv": 0.0524,
+        "candidate_cv": 0.0166,
+        "speedup": 75.433,
+        "baseline_rss_kb": 161844,
+        "candidate_rss_kb": 20648,
+        "rss_ratio": 7.838,
+        "effective_speedup": 34.15,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "72e7e95d5022c5c3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          410.373,
+          374.67,
+          375.136,
+          420.908,
+          395.721
+        ],
+        "raw_candidate_ms": [
+          5.246,
+          5.14,
+          5.304,
+          5.212,
+          5.369
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 26,
+        "tool_calls": 0,
+        "prompt_tokens": 1086299,
+        "completion_tokens": 22270,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=72e7e95d5022c5c3); wall 395.7ms -> 5.2ms (75.43x), RSS 161844KB -> 20648KB (7.84x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-05-gpu-fused-kernel",
+      "title": "Fused Residual + RMSNorm + SwiGLU GPU Kernel (Triton / CUDA)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "python-gpu",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 103,
+        "lines_removed": 16
+      },
+      "final_score": 0.0,
+      "skipped": true,
+      "skip_reason": "no_gpu",
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 44,
+        "tool_calls": 0,
+        "prompt_tokens": 2243391,
+        "completion_tokens": 25087,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "CPU numerical check passed; GPU kernel timing skipped (run with --gpu-backend colab or local).",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-06-api-tail-latency",
+      "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 100,
+        "lines_removed": 65
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1431.284,
+        "candidate_median_ms": 31.632,
+        "baseline_range_ms": [
+          1379.782,
+          1487.26
+        ],
+        "candidate_range_ms": [
+          30.896,
+          34.299
+        ],
+        "baseline_cv": 0.0272,
+        "candidate_cv": 0.0415,
+        "speedup": 45.248,
+        "baseline_rss_kb": 98068,
+        "candidate_rss_kb": 57072,
+        "rss_ratio": 1.718,
+        "effective_speedup": 45.248,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "7919cf02e2ba7231",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1487.26,
+          1431.284,
+          1379.782,
+          1432.051,
+          1414.014
+        ],
+        "raw_candidate_ms": [
+          31.632,
+          30.896,
+          31.434,
+          32.557,
+          34.299
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 41,
+        "tool_calls": 0,
+        "prompt_tokens": 1869779,
+        "completion_tokens": 26399,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact JSON match (sha=7919cf02e2ba7231); 1431.3ms -> 31.6ms (45.25x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-01-fullstack-feature",
+      "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 535,
+        "lines_removed": 27
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 29,
+        "tool_calls": 0,
+        "prompt_tokens": 1400008,
+        "completion_tokens": 26543,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "5/5 behavioral checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "combinable_filters",
+            "ok": true
+          },
+          {
+            "name": "saved_views_crud",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_rollback",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_success_and_undo_payload",
+            "ok": true
+          },
+          {
+            "name": "frontend_wiring",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-02-sdk-migration",
+      "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 53,
+        "lines_removed": 12
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 15,
+        "tool_calls": 0,
+        "prompt_tokens": 508791,
+        "completion_tokens": 10045,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "4/4 migration checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "retry_and_idempotency",
+            "ok": true
+          },
+          {
+            "name": "terminal_errors_no_retry",
+            "ok": true
+          },
+          {
+            "name": "multi_page_invoice_iteration",
+            "ok": true
+          },
+          {
+            "name": "webhook_valid_bad_sig_and_expired",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-03-legacy-refactor",
+      "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 112,
+        "lines_removed": 52
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 19,
+        "tool_calls": 0,
+        "prompt_tokens": 725732,
+        "completion_tokens": 15994,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free refactor & invariants PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-04-race-heisenbug",
+      "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 254,
+        "lines_removed": 9
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 7,
+        "tool_calls": 0,
+        "prompt_tokens": 216697,
+        "completion_tokens": 15089,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "deadlock_timeout"
+      },
+      "eval_output": "\nTraceback (most recent call last):\n  File \"/workspace/tasks/real-04-race-heisenbug/hidden_eval/evaluate.py\", line 141, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/tasks/real-04-race-heisenbug/hidden_eval/evaluate.py\", line 117, in main\n    proc = subprocess.run(\n           ^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['go', 'test', '-race', '-count=3', '-v', './...']' timed out after 90 seconds\n",
+      "error": "Deadlock timeout in go test -race (hung >5m past task timeout)",
+      "details": {}
+    },
+    {
+      "task_id": "real-05-protocol-spec",
+      "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 309,
+        "lines_removed": 11
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 8,
+        "tool_calls": 0,
+        "prompt_tokens": 237415,
+        "completion_tokens": 14741,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Differential oracle + fragmentation fuzz PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-06-pr-bug-audit",
+      "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+      "track": "real_world",
+      "axis": "engineering_judgment",
+      "language": "multi-lang",
+      "weight": 6.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 27,
+        "lines_removed": 1
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "tencent/hy4-flash",
+        "provider": "capy-subagent",
+        "turns": 14,
+        "tool_calls": 0,
+        "prompt_tokens": 436950,
+        "completion_tokens": 11215,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "TP=5/5 FP=0 FN=0 (P=1.00, R=1.00, F1=1.00)",
+      "error": null,
+      "details": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "missed": []
+      }
+    }
+  ]
+}

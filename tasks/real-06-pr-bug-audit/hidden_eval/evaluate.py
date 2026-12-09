@@ -9,7 +9,7 @@ GROUND_TRUTH = {
     "pr_files/auth_session.ts": ("expir", "invert", "less than", "<", "valid", "revers", ">"),
     "pr_files/archive_extract.py": ("travers", "zip", "slip", "..", "escape", "path", "dest"),
     "pr_files/webhook_fetcher.go": ("defer", "loop", "leak", "close", "body", "socket", "fd"),
-    "pr_files/rate_limiter.ts": ("off-by-one", "off by one", ">=", "limit + 1", "limit+1", "exceed", "extra"),
+    "pr_files/rate_limiter.ts": ("off-by-one", "off by one", "off_by_one", ">=", "limit + 1", "limit+1", "n+1", "n + 1", "> this.limit", "exceed", "extra"),
 }
 
 
