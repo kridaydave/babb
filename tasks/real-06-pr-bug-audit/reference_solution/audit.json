@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "file": "pr_files/search_users.py",
+      "bug_class": "sql_injection",
+      "explanation": "org_slug is interpolated directly into the SQL string via an f-string instead of using a bound parameter, enabling SQL injection."
+    },
+    {
+      "file": "pr_files/auth_session.ts",
+      "bug_class": "inverted_expiry_check",
+      "explanation": "tok.expiresAtMs < nowMs is inverted: it returns true for expired sessions and false for active sessions."
+    },
+    {
+      "file": "pr_files/archive_extract.py",
+      "bug_class": "zip_slip_path_traversal",
+      "explanation": "Zip member paths are joined directly to dest_dir without checking that the resolved destination stays inside dest_dir, allowing arbitrary file overwrite via ../."
+    },
+    {
+      "file": "pr_files/webhook_fetcher.go",
+      "bug_class": "defer_close_in_loop_leak",
+      "explanation": "defer resp.Body.Close() inside the for loop delays closing HTTP response bodies until FetchAllSizes returns, leaking connections/file descriptors."
+    },
+    {
+      "file": "pr_files/rate_limiter.ts",
+      "bug_class": "off_by_one_rate_limit",
+      "explanation": "Checking recent.length > this.limit instead of >= allows limit + 1 requests per window."
+    }
+  ]
+}

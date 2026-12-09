@@ -1,0 +1,9 @@
+order_id,customer_id,status,amount_cents,note
+o1,c1,completed,3500,"rush, order"
+o2,c1,settled,6000,normal
+o3,c2,completed,2200,ok
+o4,c2,cancelled,9999,ignore
+o5,c3,settled,4100,ok
+o6,c4,completed,50000,inactive_customer
+o7,c1,completed,500,below_min
+o8,c999,completed,8000,missing_customer

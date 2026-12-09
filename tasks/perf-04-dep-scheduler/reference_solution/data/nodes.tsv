@@ -1,0 +1,5 @@
+pkg_core	50
+pkg_auth	40
+pkg_web	80
+pkg_cli	20
+pkg_isolated	100

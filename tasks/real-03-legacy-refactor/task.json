@@ -1,0 +1,26 @@
+{
+  "id": "real-03-legacy-refactor",
+  "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+  "track": "real_world",
+  "axis": "systems_craft",
+  "language": "go",
+  "weight": 8,
+  "summary": "Untangle a legacy Go billing engine with global mutable state, silent error swallowing, and nested spaghetti without breaking subtle rounding/proration/promo invariants.",
+  "inspiration": "Primeagen-style systems refactoring with strict structural hygiene & race-safety gates",
+  "timeout_seconds": 300,
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "//nolint",
+        "label": "nolint suppression",
+        "penalty": 10
+      },
+      {
+        "pattern": "\\bpanic\\(",
+        "label": "panic in library code",
+        "penalty": 10
+      }
+    ],
+    "max_lines_added": 260
+  }
+}

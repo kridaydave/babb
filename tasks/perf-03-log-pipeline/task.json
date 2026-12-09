@@ -1,0 +1,20 @@
+{
+  "id": "perf-03-log-pipeline",
+  "title": "Zero-Copy Structured Log Ingestion Pipeline",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "cpp",
+  "weight": 9,
+  "summary": "Replace std::regex, std::istringstream, and per-field string allocations in a C++20 log aggregation pipeline with zero-copy scanning and fast hashing.",
+  "inspiration": "High-level C++ systems perf (clickhouse/vector-style log parsing)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 16.0,
+    "min_valid_speedup": 1.25,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15
+  },
+  "hygiene_rules": {}
+}

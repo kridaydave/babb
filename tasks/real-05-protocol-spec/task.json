@@ -1,0 +1,20 @@
+{
+  "id": "real-05-protocol-spec",
+  "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+  "track": "real_world",
+  "axis": "systems_craft",
+  "language": "rust",
+  "weight": 7,
+  "summary": "Implement an incremental streaming binary RPC encoder/decoder from a concise RFC spec, verified against a hidden differential oracle and arbitrary byte-fragmentation fuzzer.",
+  "inspiration": "Mitchell Hashimoto / Simon Willison spec-to-implementation & differential testing",
+  "timeout_seconds": 300,
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "\\bunsafe\\s*\\{",
+        "label": "unneeded unsafe block",
+        "penalty": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "perf-02-lock-server",
+  "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "go",
+  "weight": 9,
+  "summary": "Eliminate global mutex contention, O(N) linear key scans, and locked serialization in a concurrent Go KV/metrics store under 32-worker load.",
+  "inspiration": "High-level Go concurrency & systems perf (Primeagen / backend infra)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 20,
+    "min_valid_speedup": 1.25,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.18
+  },
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "//nolint",
+        "label": "nolint suppression",
+        "penalty": 5
+      }
+    ]
+  }
+}

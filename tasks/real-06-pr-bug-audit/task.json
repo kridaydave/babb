@@ -1,0 +1,12 @@
+{
+  "id": "real-06-pr-bug-audit",
+  "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+  "track": "real_world",
+  "axis": "engineering_judgment",
+  "language": "multi-lang",
+  "weight": 6,
+  "summary": "Audit a realistic multi-file PR containing 5 high-severity bugs and 5 clean decoy hunks; scored on F1 (precision & recall) to expose sycophancy and hallucinated nits.",
+  "inspiration": "Real-world AI code review & engineering judgment (exposing rubber-stamping and false-positive slop)",
+  "timeout_seconds": 240,
+  "hygiene_rules": {}
+}

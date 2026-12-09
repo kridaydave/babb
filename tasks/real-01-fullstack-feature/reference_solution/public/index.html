@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Issue Board</title></head>
+<body>
+  <h1>Issue Board</h1>
+  <section id="filters">
+    <select id="filter-status"><option value="">All statuses</option><option value="todo">todo</option><option value="in_progress">in_progress</option><option value="done">done</option></select>
+    <select id="filter-priority"><option value="">All priorities</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select>
+    <input id="filter-assignee" placeholder="Assignee" />
+    <input id="filter-q" placeholder="Search title..." />
+    <button id="save-view-btn">Save View</button>
+  </section>
+  <section id="views"><h2>Saved Views</h2><ul id="view-list"></ul></section>
+  <section id="bulk">
+    <select id="bulk-status"><option value="todo">todo</option><option value="in_progress">in_progress</option><option value="done">done</option></select>
+    <button id="bulk-apply-btn">Bulk Update</button>
+    <button id="bulk-undo-btn" disabled>Undo</button>
+  </section>
+  <ul id="task-list"></ul>
+  <script src="/app.js"></script>
+</body>
+</html>

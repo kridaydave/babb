@@ -1,0 +1,33 @@
+{
+  "id": "perf-01-query-engine",
+  "title": "Analytical Query Engine Join & Aggregation",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "rust",
+  "weight": 10,
+  "summary": "Optimize a row-oriented Rust CSV analytical query engine (filter + join + group-by) that stalls on nested-loop joins and per-cell string allocations.",
+  "inspiration": "High-level systems perf (DuckDB/Polars-style columnar execution & hash join)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 25,
+    "min_valid_speedup": 1.25,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15
+  },
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "#\\[allow\\(",
+        "label": "lint suppression",
+        "penalty": 5
+      },
+      {
+        "pattern": "\\bunsafe\\s*\\{",
+        "label": "unneeded unsafe block",
+        "penalty": 5
+      }
+    ]
+  }
+}

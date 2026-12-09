@@ -1,0 +1,3 @@
+pkg_auth	pkg_core
+pkg_web	pkg_auth
+pkg_cli	pkg_core

@@ -1,0 +1,25 @@
+{
+  "id": "real-01-fullstack-feature",
+  "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+  "track": "real_world",
+  "axis": "fullstack_shipping",
+  "language": "typescript",
+  "weight": 9,
+  "summary": "Ship saved filter views, combinable task filtering, atomic transactional bulk status updates with undo payload, and URL-synced UI from a concise product brief.",
+  "inspiration": "Theo-style short behavior-focused full-stack product shipping",
+  "timeout_seconds": 300,
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "@ts-ignore|@ts-expect-error",
+        "label": "TS suppression",
+        "penalty": 10
+      },
+      {
+        "pattern": "\\bas\\s+any\\b|:\\s*any\\b",
+        "label": "TypeScript any escape",
+        "penalty": 10
+      }
+    ]
+  }
+}

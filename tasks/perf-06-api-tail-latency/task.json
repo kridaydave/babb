@@ -1,0 +1,33 @@
+{
+  "id": "perf-06-api-tail-latency",
+  "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+  "track": "perf",
+  "axis": "fullstack_perf",
+  "language": "typescript",
+  "weight": 11,
+  "summary": "Eliminate N+1 query storms, missing composite/covering indexes, and redundant full-table scans in a TypeScript + SQLite SaaS backend.",
+  "inspiration": "Theo-style full-stack production database & API tail-latency performance",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 20.0,
+    "min_valid_speedup": 1.25,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15
+  },
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "@ts-ignore|@ts-expect-error",
+        "label": "TS suppression",
+        "penalty": 10
+      },
+      {
+        "pattern": "\\bas\\s+any\\b|:\\s*any\\b",
+        "label": "TypeScript any escape",
+        "penalty": 10
+      }
+    ]
+  }
+}

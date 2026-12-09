@@ -1,0 +1,20 @@
+{
+  "id": "real-04-race-heisenbug",
+  "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+  "track": "real_world",
+  "axis": "systems_craft",
+  "language": "go",
+  "weight": 8,
+  "summary": "Diagnose and fix subtle data races, check-then-act dedup bugs, and Submit-vs-Shutdown channel panics in a Go worker pool from a vague production bug report.",
+  "inspiration": "Primeagen-style systems debugging under -race + writing deterministic regression tests",
+  "timeout_seconds": 300,
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "//nolint",
+        "label": "nolint suppression",
+        "penalty": 10
+      }
+    ]
+  }
+}

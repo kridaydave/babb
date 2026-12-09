@@ -1,0 +1,6 @@
+ts=1700000010 svc=auth status=200 lat_us=1400 msg="ok"
+ts=1700000020 svc=auth status=503 lat_us=9200 msg="db timeout"
+ts=1700000030 svc=billing status=201 lat_us=3100
+ts=1700000200 svc=billing status=200 lat_us=999 msg="out of window"
+MALFORMED LINE HERE
+ts=1700000040 svc=auth status=500 lat_us=4500 msg="panic"

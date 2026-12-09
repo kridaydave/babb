@@ -1,0 +1,5 @@
+customer_id,name,region,tier,active
+c1,"Acme, Inc.",us-east,enterprise,true
+c2,"Beta ""Labs""",us-east,pro,true
+c3,Gamma Corp,eu-west,enterprise,true
+c4,Inactive Co,us-east,enterprise,false

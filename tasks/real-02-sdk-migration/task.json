@@ -1,0 +1,25 @@
+{
+  "id": "real-02-sdk-migration",
+  "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+  "track": "real_world",
+  "axis": "fullstack_shipping",
+  "language": "typescript",
+  "weight": 7,
+  "summary": "Migrate billing-svc and webhook-worker in a TypeScript monorepo from breaking Payments SDK v1 to v2 (Result types, async iterators, structured errors) with zero `any` escapes.",
+  "inspiration": "Theo-style breaking TypeScript SDK/framework migration across packages",
+  "timeout_seconds": 300,
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "@ts-ignore|@ts-expect-error",
+        "label": "TS suppression",
+        "penalty": 15
+      },
+      {
+        "pattern": "\\bas\\s+any\\b|:\\s*any\\b",
+        "label": "TypeScript any escape",
+        "penalty": 15
+      }
+    ]
+  }
+}

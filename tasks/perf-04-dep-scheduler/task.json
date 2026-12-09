@@ -1,0 +1,29 @@
+{
+  "id": "perf-04-dep-scheduler",
+  "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "rust",
+  "weight": 8,
+  "summary": "Fix an O(V*(V+E)) recursive HashSet-cloning DAG planner that blows up both runtime and peak RSS on large monorepo graphs.",
+  "inspiration": "High-level algorithmic + memory-footprint systems perf (Bazel/Buck2/Turborepo)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 20.0,
+    "min_valid_speedup": 1.25,
+    "primary_metric": "joint_time_rss",
+    "rss_weight": 0.35,
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15
+  },
+  "hygiene_rules": {
+    "forbidden_patterns": [
+      {
+        "pattern": "\\bunsafe\\s*\\{",
+        "label": "unneeded unsafe block",
+        "penalty": 5
+      }
+    ]
+  }
+}
