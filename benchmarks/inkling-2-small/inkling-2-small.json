@@ -1,0 +1,705 @@
+{
+  "run_id": "inkling-2-small_20261209",
+  "label": "Inkling 2 Small",
+  "model": "thinkingmachines/inkling-2-small",
+  "provider": "capy",
+  "timestamp": "20261209T171336Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 97.26,
+  "perf_track_score": 98.46,
+  "real_world_track_score": 96.0,
+  "axis_scores": {
+    "engineering_judgment": 100.0,
+    "fullstack_perf": 100.0,
+    "fullstack_shipping": 88.75,
+    "systems_craft": 100.0,
+    "systems_perf": 97.99
+  },
+  "pass_rate": 90.9,
+  "total_tokens": 2638737,
+  "total_cost_usd": 0.29,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "perf-01-query-engine",
+      "title": "Analytical Query Engine Join & Aggregation",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 10.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 3,
+        "lines_added": 157,
+        "lines_removed": 47
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 808.997,
+        "candidate_median_ms": 8.727,
+        "baseline_range_ms": [
+          722.312,
+          868.593
+        ],
+        "candidate_range_ms": [
+          8.614,
+          10.72
+        ],
+        "baseline_cv": 0.0711,
+        "candidate_cv": 0.0977,
+        "speedup": 92.705,
+        "baseline_rss_kb": 50472,
+        "candidate_rss_kb": 20664,
+        "rss_ratio": 2.443,
+        "effective_speedup": 92.705,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "8da4ae1dfd9d4dd6",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          808.997,
+          868.593,
+          722.312,
+          825.815,
+          762.414
+        ],
+        "raw_candidate_ms": [
+          8.614,
+          9.019,
+          10.72,
+          8.655,
+          8.727
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 9,
+        "tool_calls": 0,
+        "prompt_tokens": 279583,
+        "completion_tokens": 8497,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=8da4ae1dfd9d4dd6); 809.0ms -> 8.7ms (92.70x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-02-lock-server",
+      "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "go",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 108,
+        "lines_removed": 61
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 284.598,
+        "candidate_median_ms": 6.609,
+        "baseline_range_ms": [
+          253.451,
+          311.699
+        ],
+        "candidate_range_ms": [
+          6.119,
+          9.616
+        ],
+        "baseline_cv": 0.0886,
+        "candidate_cv": 0.2292,
+        "speedup": 43.063,
+        "baseline_rss_kb": 16772,
+        "candidate_rss_kb": 16772,
+        "rss_ratio": 1.0,
+        "effective_speedup": 43.063,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "580d458e98e102b3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          311.699,
+          284.598,
+          254.027,
+          253.451,
+          286.23
+        ],
+        "raw_candidate_ms": [
+          6.609,
+          6.228,
+          9.616,
+          9.315,
+          6.119
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 7,
+        "tool_calls": 0,
+        "prompt_tokens": 208902,
+        "completion_tokens": 4811,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free PASS; 284.6ms -> 6.6ms (43.06x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-03-log-pipeline",
+      "title": "Zero-Copy Structured Log Ingestion Pipeline",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 91.97,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 147,
+        "lines_removed": 46
+      },
+      "final_score": 91.97,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 191.185,
+        "candidate_median_ms": 14.93,
+        "baseline_range_ms": [
+          190.346,
+          206.72
+        ],
+        "candidate_range_ms": [
+          14.771,
+          15.594
+        ],
+        "baseline_cv": 0.0356,
+        "candidate_cv": 0.0227,
+        "speedup": 12.805,
+        "baseline_rss_kb": 20564,
+        "candidate_rss_kb": 20564,
+        "rss_ratio": 1.0,
+        "effective_speedup": 12.805,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "14a694adcf564ef3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          206.72,
+          190.346,
+          191.185,
+          190.677,
+          194.823
+        ],
+        "raw_candidate_ms": [
+          15.142,
+          14.771,
+          14.93,
+          14.789,
+          15.594
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 10,
+        "tool_calls": 0,
+        "prompt_tokens": 308529,
+        "completion_tokens": 8824,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.04,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match; 191.2ms -> 14.9ms (12.80x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-04-dep-scheduler",
+      "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 216,
+        "lines_removed": 87
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 400.298,
+        "candidate_median_ms": 5.309,
+        "baseline_range_ms": [
+          395.346,
+          405.555
+        ],
+        "candidate_range_ms": [
+          5.235,
+          5.444
+        ],
+        "baseline_cv": 0.01,
+        "candidate_cv": 0.0181,
+        "speedup": 75.407,
+        "baseline_rss_kb": 161864,
+        "candidate_rss_kb": 20704,
+        "rss_ratio": 7.818,
+        "effective_speedup": 34.111,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "72e7e95d5022c5c3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          401.779,
+          397.215,
+          395.346,
+          400.298,
+          405.555
+        ],
+        "raw_candidate_ms": [
+          5.444,
+          5.235,
+          5.416,
+          5.243,
+          5.309
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 16,
+        "tool_calls": 0,
+        "prompt_tokens": 585064,
+        "completion_tokens": 15092,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.04,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=72e7e95d5022c5c3); wall 400.3ms -> 5.3ms (75.41x), RSS 161864KB -> 20704KB (7.82x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-05-gpu-fused-kernel",
+      "title": "Fused Residual + RMSNorm + SwiGLU GPU Kernel (Triton / CUDA)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "python-gpu",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": true,
+      "skip_reason": "no_gpu",
+      "perf": null,
+      "agent": null,
+      "eval_output": "Skipped in CPU-only arena (requires CUDA/Colab GPU).",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-06-api-tail-latency",
+      "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 75,
+        "lines_removed": 60
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1386.052,
+        "candidate_median_ms": 47.928,
+        "baseline_range_ms": [
+          1366.095,
+          1398.251
+        ],
+        "candidate_range_ms": [
+          46.653,
+          48.674
+        ],
+        "baseline_cv": 0.0091,
+        "candidate_cv": 0.0184,
+        "speedup": 28.919,
+        "baseline_rss_kb": 97728,
+        "candidate_rss_kb": 56968,
+        "rss_ratio": 1.715,
+        "effective_speedup": 28.919,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "7919cf02e2ba7231",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1366.095,
+          1398.251,
+          1384.906,
+          1395.794,
+          1386.052
+        ],
+        "raw_candidate_ms": [
+          48.016,
+          46.737,
+          48.674,
+          46.653,
+          47.928
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 4,
+        "tool_calls": 0,
+        "prompt_tokens": 109987,
+        "completion_tokens": 2440,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact JSON match (sha=7919cf02e2ba7231); 1386.1ms -> 47.9ms (28.92x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-01-fullstack-feature",
+      "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 9.0,
+      "correctness_passed": false,
+      "correctness_score": 80.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 337,
+        "lines_removed": 7
+      },
+      "final_score": 80.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 11,
+        "tool_calls": 0,
+        "prompt_tokens": 349873,
+        "completion_tokens": 10896,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "4/5 behavioral checks passed (atomic_bulk_success_and_undo_payload: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n+     id: 1,\n+     status: 'todo'\n+   },\n+   {\n      id: 2,\n      status: 'in_progress'\n    },\n-   {\n-     id: 1,\n-     status: 'todo'\n-   }\n  ]\n)",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "combinable_filters",
+            "ok": true
+          },
+          {
+            "name": "saved_views_crud",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_rollback",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_success_and_undo_payload",
+            "ok": false,
+            "err": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n+     id: 1,\n+     status: 'todo'\n+   },\n+   {\n      id: 2,\n      status: 'in_progress'\n    },\n-   {\n-     id: 1,\n-     status: 'todo'\n-   }\n  ]\n"
+          },
+          {
+            "name": "frontend_wiring",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-02-sdk-migration",
+      "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 45,
+        "lines_removed": 11
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 5,
+        "tool_calls": 0,
+        "prompt_tokens": 136985,
+        "completion_tokens": 1884,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "4/4 migration checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "retry_and_idempotency",
+            "ok": true
+          },
+          {
+            "name": "terminal_errors_no_retry",
+            "ok": true
+          },
+          {
+            "name": "multi_page_invoice_iteration",
+            "ok": true
+          },
+          {
+            "name": "webhook_valid_bad_sig_and_expired",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-03-legacy-refactor",
+      "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 115,
+        "lines_removed": 41
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 5,
+        "tool_calls": 0,
+        "prompt_tokens": 142629,
+        "completion_tokens": 5116,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free refactor & invariants PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-04-race-heisenbug",
+      "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 129,
+        "lines_removed": 8
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 5,
+        "tool_calls": 0,
+        "prompt_tokens": 142177,
+        "completion_tokens": 4090,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race stress suite PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-05-protocol-spec",
+      "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 114,
+        "lines_removed": 5
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 6,
+        "tool_calls": 0,
+        "prompt_tokens": 170717,
+        "completion_tokens": 4470,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Differential oracle + fragmentation fuzz PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-06-pr-bug-audit",
+      "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+      "track": "real_world",
+      "axis": "engineering_judgment",
+      "language": "multi-lang",
+      "weight": 6.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 27,
+        "lines_removed": 1
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "thinkingmachines/inkling-2-small",
+        "provider": "capy-shared",
+        "turns": 5,
+        "tool_calls": 0,
+        "prompt_tokens": 136188,
+        "completion_tokens": 1983,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "TP=5/5 FP=0 FN=0 (P=1.00, R=1.00, F1=1.00)",
+      "error": null,
+      "details": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "missed": []
+      }
+    }
+  ]
+}

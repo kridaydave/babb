@@ -1,0 +1,708 @@
+{
+  "run_id": "claude-haiku-5-5_20261209",
+  "label": "Claude Haiku 5.5",
+  "model": "anthropic/claude-haiku-5-5",
+  "provider": "capy",
+  "timestamp": "20261209T171620Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 94.07,
+  "perf_track_score": 92.86,
+  "real_world_track_score": 95.33,
+  "axis_scores": {
+    "engineering_judgment": 100.0,
+    "fullstack_perf": 100.0,
+    "fullstack_shipping": 94.38,
+    "systems_craft": 94.78,
+    "systems_perf": 90.68
+  },
+  "pass_rate": 100.0,
+  "total_tokens": 5207206,
+  "total_cost_usd": 0.16,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "perf-01-query-engine",
+      "title": "Analytical Query Engine Join & Aggregation",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 10.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 73.41,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 17,
+        "lines_removed": 13
+      },
+      "final_score": 73.41,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 777.853,
+        "candidate_median_ms": 73.236,
+        "baseline_range_ms": [
+          740.748,
+          815.63
+        ],
+        "candidate_range_ms": [
+          58.582,
+          75.073
+        ],
+        "baseline_cv": 0.035,
+        "candidate_cv": 0.0996,
+        "speedup": 10.621,
+        "baseline_rss_kb": 50476,
+        "candidate_rss_kb": 50812,
+        "rss_ratio": 0.993,
+        "effective_speedup": 10.621,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "8da4ae1dfd9d4dd6",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          789.309,
+          777.853,
+          740.748,
+          771.666,
+          815.63
+        ],
+        "raw_candidate_ms": [
+          75.073,
+          73.236,
+          74.43,
+          67.331,
+          58.582
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 7,
+        "tool_calls": 0,
+        "prompt_tokens": 248437,
+        "completion_tokens": 3519,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=8da4ae1dfd9d4dd6); 777.9ms -> 73.2ms (10.62x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-02-lock-server",
+      "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "go",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 74,
+        "lines_removed": 59
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 312.728,
+        "candidate_median_ms": 5.237,
+        "baseline_range_ms": [
+          294.671,
+          345.13
+        ],
+        "candidate_range_ms": [
+          4.872,
+          6.354
+        ],
+        "baseline_cv": 0.0582,
+        "candidate_cv": 0.1122,
+        "speedup": 59.71,
+        "baseline_rss_kb": 16748,
+        "candidate_rss_kb": 16748,
+        "rss_ratio": 1.0,
+        "effective_speedup": 59.71,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "580d458e98e102b3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          315.901,
+          309.804,
+          294.671,
+          345.13,
+          312.728
+        ],
+        "raw_candidate_ms": [
+          4.939,
+          5.237,
+          4.872,
+          5.609,
+          6.354
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 8,
+        "tool_calls": 0,
+        "prompt_tokens": 303403,
+        "completion_tokens": 10075,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free PASS; 312.7ms -> 5.2ms (59.71x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-03-log-pipeline",
+      "title": "Zero-Copy Structured Log Ingestion Pipeline",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 92.25,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 3,
+        "lines_added": 105,
+        "lines_removed": 29
+      },
+      "final_score": 92.25,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 210.73,
+        "candidate_median_ms": 16.326,
+        "baseline_range_ms": [
+          193.637,
+          219.306
+        ],
+        "candidate_range_ms": [
+          15.633,
+          17.931
+        ],
+        "baseline_cv": 0.0583,
+        "candidate_cv": 0.0541,
+        "speedup": 12.908,
+        "baseline_rss_kb": 20648,
+        "candidate_rss_kb": 20648,
+        "rss_ratio": 1.0,
+        "effective_speedup": 12.908,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "14a694adcf564ef3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          210.73,
+          218.079,
+          219.306,
+          193.637,
+          196.003
+        ],
+        "raw_candidate_ms": [
+          16.326,
+          16.409,
+          15.915,
+          15.633,
+          17.931
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 10,
+        "tool_calls": 0,
+        "prompt_tokens": 405113,
+        "completion_tokens": 12041,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match; 210.7ms -> 16.3ms (12.91x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-04-dep-scheduler",
+      "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 3,
+        "lines_added": 123,
+        "lines_removed": 88
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 447.163,
+        "candidate_median_ms": 5.46,
+        "baseline_range_ms": [
+          422.811,
+          471.352
+        ],
+        "candidate_range_ms": [
+          5.263,
+          5.52
+        ],
+        "baseline_cv": 0.0437,
+        "candidate_cv": 0.0219,
+        "speedup": 81.896,
+        "baseline_rss_kb": 161764,
+        "candidate_rss_kb": 20604,
+        "rss_ratio": 7.851,
+        "effective_speedup": 36.045,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "72e7e95d5022c5c3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          471.352,
+          447.163,
+          447.671,
+          422.811,
+          427.15
+        ],
+        "raw_candidate_ms": [
+          5.494,
+          5.297,
+          5.46,
+          5.263,
+          5.52
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 36,
+        "tool_calls": 0,
+        "prompt_tokens": 1914315,
+        "completion_tokens": 29997,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.04,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=72e7e95d5022c5c3); wall 447.2ms -> 5.5ms (81.90x), RSS 161764KB -> 20604KB (7.85x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-05-gpu-fused-kernel",
+      "title": "Fused Residual + RMSNorm + SwiGLU GPU Kernel (Triton / CUDA)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "python-gpu",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": true,
+      "skip_reason": "no_gpu",
+      "perf": null,
+      "agent": null,
+      "eval_output": "Skipped in CPU-only arena (requires CUDA/Colab GPU).",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-06-api-tail-latency",
+      "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 78,
+        "lines_removed": 66
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1516.284,
+        "candidate_median_ms": 51.149,
+        "baseline_range_ms": [
+          1462.234,
+          1597.319
+        ],
+        "candidate_range_ms": [
+          50.561,
+          61.404
+        ],
+        "baseline_cv": 0.0354,
+        "candidate_cv": 0.087,
+        "speedup": 29.645,
+        "baseline_rss_kb": 98372,
+        "candidate_rss_kb": 57244,
+        "rss_ratio": 1.718,
+        "effective_speedup": 29.645,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "7919cf02e2ba7231",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1516.284,
+          1541.137,
+          1477.722,
+          1597.319,
+          1462.234
+        ],
+        "raw_candidate_ms": [
+          61.404,
+          51.149,
+          55.583,
+          50.729,
+          50.561
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 7,
+        "tool_calls": 0,
+        "prompt_tokens": 267506,
+        "completion_tokens": 8535,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact JSON match (sha=7919cf02e2ba7231); 1516.3ms -> 51.1ms (29.64x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-01-fullstack-feature",
+      "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": false,
+        "penalty": 10.0,
+        "findings": [
+          "Forbidden pattern 'TypeScript any escape' (2 hit(s), -10.0 pts): src/test.ts: async function call(method: string, p: string, body?: unknown): Promise<{ status"
+        ],
+        "changed_files": 5,
+        "lines_added": 444,
+        "lines_removed": 10
+      },
+      "final_score": 90.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 22,
+        "tool_calls": 0,
+        "prompt_tokens": 1062286,
+        "completion_tokens": 25550,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "5/5 behavioral checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "combinable_filters",
+            "ok": true
+          },
+          {
+            "name": "saved_views_crud",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_rollback",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_success_and_undo_payload",
+            "ok": true
+          },
+          {
+            "name": "frontend_wiring",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-02-sdk-migration",
+      "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 52,
+        "lines_removed": 12
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 9,
+        "tool_calls": 0,
+        "prompt_tokens": 335400,
+        "completion_tokens": 5813,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "4/4 migration checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "retry_and_idempotency",
+            "ok": true
+          },
+          {
+            "name": "terminal_errors_no_retry",
+            "ok": true
+          },
+          {
+            "name": "multi_page_invoice_iteration",
+            "ok": true
+          },
+          {
+            "name": "webhook_valid_bad_sig_and_expired",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-03-legacy-refactor",
+      "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": false,
+        "penalty": 15.0,
+        "findings": [
+          "tax.go:7: package-level mutable var (var regionTaxBps = map[string]int64{)"
+        ],
+        "changed_files": 6,
+        "lines_added": 196,
+        "lines_removed": 47
+      },
+      "final_score": 85.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 4,
+        "tool_calls": 0,
+        "prompt_tokens": 140166,
+        "completion_tokens": 6606,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free refactor & invariants PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-04-race-heisenbug",
+      "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 157,
+        "lines_removed": 12
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 4,
+        "tool_calls": 0,
+        "prompt_tokens": 140478,
+        "completion_tokens": 5106,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race stress suite PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-05-protocol-spec",
+      "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 156,
+        "lines_removed": 6
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 3,
+        "tool_calls": 0,
+        "prompt_tokens": 103508,
+        "completion_tokens": 4640,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Differential oracle + fragmentation fuzz PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-06-pr-bug-audit",
+      "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+      "track": "real_world",
+      "axis": "engineering_judgment",
+      "language": "multi-lang",
+      "weight": 6.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 27,
+        "lines_removed": 1
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "anthropic/claude-haiku-5-5",
+        "provider": "capy-shared",
+        "turns": 5,
+        "tool_calls": 0,
+        "prompt_tokens": 171667,
+        "completion_tokens": 3045,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "TP=5/5 FP=0 FN=0 (P=1.00, R=1.00, F1=1.00)",
+      "error": null,
+      "details": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "missed": []
+      }
+    }
+  ]
+}

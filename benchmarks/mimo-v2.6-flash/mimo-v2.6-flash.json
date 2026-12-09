@@ -1,0 +1,707 @@
+{
+  "run_id": "mimo-v2.6-flash_20261209",
+  "label": "MiMo-V2.6 Flash",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "provider": "capy",
+  "timestamp": "20261209T171544Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 89.38,
+  "perf_track_score": 100.0,
+  "real_world_track_score": 78.3,
+  "axis_scores": {
+    "engineering_judgment": 100.0,
+    "fullstack_perf": 100.0,
+    "fullstack_shipping": 89.06,
+    "systems_craft": 65.15,
+    "systems_perf": 100.0
+  },
+  "pass_rate": 81.8,
+  "total_tokens": 11495363,
+  "total_cost_usd": 0.21,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "perf-01-query-engine",
+      "title": "Analytical Query Engine Join & Aggregation",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 10.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 310,
+        "lines_removed": 78
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 745.404,
+        "candidate_median_ms": 7.819,
+        "baseline_range_ms": [
+          706.952,
+          826.634
+        ],
+        "candidate_range_ms": [
+          7.52,
+          12.014
+        ],
+        "baseline_cv": 0.066,
+        "candidate_cv": 0.2222,
+        "speedup": 95.33,
+        "baseline_rss_kb": 50480,
+        "candidate_rss_kb": 20748,
+        "rss_ratio": 2.433,
+        "effective_speedup": 95.33,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "8da4ae1dfd9d4dd6",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          706.952,
+          745.404,
+          712.097,
+          778.366,
+          826.634
+        ],
+        "raw_candidate_ms": [
+          7.938,
+          7.732,
+          7.819,
+          7.52,
+          12.014
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 29,
+        "tool_calls": 0,
+        "prompt_tokens": 1492912,
+        "completion_tokens": 37789,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match (sha=8da4ae1dfd9d4dd6); 745.4ms -> 7.8ms (95.33x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-02-lock-server",
+      "title": "Concurrent KV & Metrics Store Lock-Contention Wall",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "go",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 6,
+        "lines_added": 616,
+        "lines_removed": 77
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 345.214,
+        "candidate_median_ms": 2.689,
+        "baseline_range_ms": [
+          300.149,
+          370.725
+        ],
+        "candidate_range_ms": [
+          1.843,
+          2.922
+        ],
+        "baseline_cv": 0.0871,
+        "candidate_cv": 0.2042,
+        "speedup": 128.386,
+        "baseline_rss_kb": 16796,
+        "candidate_rss_kb": 16796,
+        "rss_ratio": 1.0,
+        "effective_speedup": 128.386,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "580d458e98e102b3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          347.872,
+          300.149,
+          309.663,
+          345.214,
+          370.725
+        ],
+        "raw_candidate_ms": [
+          2.689,
+          2.88,
+          2.019,
+          1.843,
+          2.922
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 35,
+        "tool_calls": 0,
+        "prompt_tokens": 2111051,
+        "completion_tokens": 63118,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.04,
+        "stop_reason": "stalled_timeout"
+      },
+      "eval_output": "Race-free PASS; 345.2ms -> 2.7ms (128.39x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-03-log-pipeline",
+      "title": "Zero-Copy Structured Log Ingestion Pipeline",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 3,
+        "lines_added": 297,
+        "lines_removed": 39
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 216.138,
+        "candidate_median_ms": 11.786,
+        "baseline_range_ms": [
+          206.531,
+          239.287
+        ],
+        "candidate_range_ms": [
+          10.876,
+          16.199
+        ],
+        "baseline_cv": 0.062,
+        "candidate_cv": 0.2076,
+        "speedup": 18.338,
+        "baseline_rss_kb": 20664,
+        "candidate_rss_kb": 20664,
+        "rss_ratio": 1.0,
+        "effective_speedup": 18.338,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "14a694adcf564ef3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          206.531,
+          230.494,
+          211.418,
+          239.287,
+          216.138
+        ],
+        "raw_candidate_ms": [
+          10.876,
+          11.786,
+          16.121,
+          10.955,
+          16.199
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 36,
+        "tool_calls": 0,
+        "prompt_tokens": 1557608,
+        "completion_tokens": 36050,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact match; 216.1ms -> 11.8ms (18.34x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-04-dep-scheduler",
+      "title": "Monorepo Build-Graph Planner & Peak-RSS Crisis",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 142,
+        "lines_added": 3983210,
+        "lines_removed": 83
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 443.121,
+        "candidate_median_ms": 5.362,
+        "baseline_range_ms": [
+          426.494,
+          492.604
+        ],
+        "candidate_range_ms": [
+          5.252,
+          5.472
+        ],
+        "baseline_cv": 0.0649,
+        "candidate_cv": 0.0159,
+        "speedup": 82.636,
+        "baseline_rss_kb": 161788,
+        "candidate_rss_kb": 20588,
+        "rss_ratio": 7.858,
+        "effective_speedup": 36.268,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "72e7e95d5022c5c3",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          426.494,
+          443.121,
+          479.531,
+          432.359,
+          492.604
+        ],
+        "raw_candidate_ms": [
+          5.362,
+          5.287,
+          5.472,
+          5.252,
+          5.365
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 22,
+        "tool_calls": 0,
+        "prompt_tokens": 1182370,
+        "completion_tokens": 106907,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.04,
+        "stop_reason": "stalled_timeout"
+      },
+      "eval_output": "Exact match (sha=72e7e95d5022c5c3); wall 443.1ms -> 5.4ms (82.64x), RSS 161788KB -> 20588KB (7.86x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-05-gpu-fused-kernel",
+      "title": "Fused Residual + RMSNorm + SwiGLU GPU Kernel (Triton / CUDA)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "python-gpu",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": true,
+      "skip_reason": "no_gpu",
+      "perf": null,
+      "agent": null,
+      "eval_output": "Skipped in CPU-only arena (requires CUDA/Colab GPU).",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "perf-06-api-tail-latency",
+      "title": "Production SaaS Feed & Analytics Tail-Latency Meltdown",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 128,
+        "lines_removed": 58
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1525.216,
+        "candidate_median_ms": 25.721,
+        "baseline_range_ms": [
+          1440.092,
+          1542.193
+        ],
+        "candidate_range_ms": [
+          21.888,
+          32.204
+        ],
+        "baseline_cv": 0.0282,
+        "candidate_cv": 0.1531,
+        "speedup": 59.298,
+        "baseline_rss_kb": 98096,
+        "candidate_rss_kb": 55588,
+        "rss_ratio": 1.765,
+        "effective_speedup": 59.298,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "7919cf02e2ba7231",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1525.216,
+          1542.193,
+          1527.475,
+          1440.092,
+          1478.484
+        ],
+        "raw_candidate_ms": [
+          21.888,
+          32.204,
+          26.305,
+          25.721,
+          23.301
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 34,
+        "tool_calls": 0,
+        "prompt_tokens": 1994909,
+        "completion_tokens": 51140,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.03,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact JSON match (sha=7919cf02e2ba7231); 1525.2ms -> 25.7ms (59.30x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-01-fullstack-feature",
+      "title": "Short-Prompt Full-Stack Feature (Saved Views + Atomic Bulk Undo)",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 9.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 509,
+        "lines_removed": 11
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 16,
+        "tool_calls": 0,
+        "prompt_tokens": 502331,
+        "completion_tokens": 14502,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "5/5 behavioral checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "combinable_filters",
+            "ok": true
+          },
+          {
+            "name": "saved_views_crud",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_rollback",
+            "ok": true
+          },
+          {
+            "name": "atomic_bulk_success_and_undo_payload",
+            "ok": true
+          },
+          {
+            "name": "frontend_wiring",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-02-sdk-migration",
+      "title": "Breaking SDK v1->v2 Monorepo Migration Without Type Escapes",
+      "track": "real_world",
+      "axis": "fullstack_shipping",
+      "language": "typescript",
+      "weight": 7.0,
+      "correctness_passed": false,
+      "correctness_score": 75.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 64,
+        "lines_removed": 11
+      },
+      "final_score": 75.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 14,
+        "tool_calls": 0,
+        "prompt_tokens": 417170,
+        "completion_tokens": 10024,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "3/4 migration checks passed",
+      "error": null,
+      "details": {
+        "checks": [
+          {
+            "name": "retry_and_idempotency",
+            "ok": true
+          },
+          {
+            "name": "terminal_errors_no_retry",
+            "ok": true
+          },
+          {
+            "name": "multi_page_invoice_iteration",
+            "ok": true
+          },
+          {
+            "name": "webhook_valid_bad_sig_and_expired",
+            "ok": false,
+            "err": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'bad_signature: invalid hmac'\n- 'bad_signature'\n                ^\n"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "real-03-legacy-refactor",
+      "title": "Legacy Go Billing Monolith Refactor + Anti-Slop Gates",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": false,
+        "penalty": 0.2,
+        "findings": [
+          "Diff bloat: 264 lines added > soft cap 260 (-0.2 pts)"
+        ],
+        "changed_files": 7,
+        "lines_added": 264,
+        "lines_removed": 54
+      },
+      "final_score": 99.8,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 12,
+        "tool_calls": 0,
+        "prompt_tokens": 552923,
+        "completion_tokens": 32165,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.02,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Race-free refactor & invariants PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-04-race-heisenbug",
+      "title": "Concurrency Heisenbug Diagnosis & Regression Test",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "go",
+      "weight": 8.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 348,
+        "lines_removed": 14
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 20,
+        "tool_calls": 0,
+        "prompt_tokens": 807366,
+        "completion_tokens": 25581,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "stalled_timeout"
+      },
+      "eval_output": "\nTraceback (most recent call last):\n  File \"/workspace/tasks/real-04-race-heisenbug/hidden_eval/evaluate.py\", line 141, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/tasks/real-04-race-heisenbug/hidden_eval/evaluate.py\", line 117, in main\n    proc = subprocess.run(\n           ^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['go', 'test', '-race', '-count=3', '-v', './...']' timed out after 90 seconds\n",
+      "error": "Evaluator exited with code 1",
+      "details": {}
+    },
+    {
+      "task_id": "real-05-protocol-spec",
+      "title": "Binary Framed Wire Protocol from Spec + Differential Fuzzing",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 7.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 259,
+        "lines_removed": 6
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 11,
+        "tool_calls": 0,
+        "prompt_tokens": 336232,
+        "completion_tokens": 11743,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.01,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Differential oracle + fragmentation fuzz PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "real-06-pr-bug-audit",
+      "title": "Adversarial PR Code Review (Precision & Recall Bug Audit)",
+      "track": "real_world",
+      "axis": "engineering_judgment",
+      "language": "multi-lang",
+      "weight": 6.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 27,
+        "lines_removed": 1
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "capy-shared",
+        "turns": 6,
+        "tool_calls": 0,
+        "prompt_tokens": 147546,
+        "completion_tokens": 3926,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.0,
+        "stop_reason": "finished"
+      },
+      "eval_output": "TP=5/5 FP=0 FN=0 (P=1.00, R=1.00, F1=1.00)",
+      "error": null,
+      "details": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "missed": []
+      }
+    }
+  ]
+}
