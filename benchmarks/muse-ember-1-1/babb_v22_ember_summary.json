@@ -1,0 +1,153 @@
+{
+  "aggregate": {
+    "overall_score": 12.0,
+    "perf_track_score": 0.0,
+    "real_world_track_score": 26.67,
+    "axis_scores": {
+      "architecture": 0.0,
+      "fullstack_perf": 0.0,
+      "systems_craft": 35.29,
+      "systems_perf": 0.0
+    },
+    "pass_rate": 12.5
+  },
+  "total_turns": 186,
+  "total_cost_usd": 0.31,
+  "total_wall_seconds": 3627,
+  "total_tokens": 8208915,
+  "tasks": [
+    {
+      "task_id": "hell-perf-01-succinct-pattern-engine",
+      "track": "perf",
+      "weight": 15.0,
+      "correctness_passed": true,
+      "final_score": 0.0,
+      "speedup": 16.439,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 27,
+      "cost_usd": 0.03,
+      "wall_seconds": 659,
+      "tokens_total": 946752,
+      "error": "",
+      "eval_tail": "Exact FM match (sha=1f24beb9f2d1326c); build=1.92s, rss=4008KB, 762.3ms -> 46.4ms (16.44x)"
+    },
+    {
+      "task_id": "hell-perf-02-dynamic-graph-router",
+      "track": "perf",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "final_score": 0.0,
+      "speedup": 2.049,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 28,
+      "cost_usd": 0.03,
+      "wall_seconds": 418,
+      "tokens_total": 916594,
+      "error": "",
+      "eval_tail": "Exact RCSP match (sha=9b435c59b716c6ce); 880.8ms -> 430.0ms (2.05x)"
+    },
+    {
+      "task_id": "hell-perf-03-mvcc-wal-store",
+      "track": "perf",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "final_score": 0.0,
+      "speedup": 1.542,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 21,
+      "cost_usd": 0.03,
+      "wall_seconds": 430,
+      "tokens_total": 843383,
+      "error": "",
+      "eval_tail": "7/7 ACID+Cahill-SSI+Crash+GC tests PASS; 258.9ms -> 167.9ms (1.54x)"
+    },
+    {
+      "task_id": "hell-perf-04-sqlite-ledger-engine",
+      "track": "perf",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "final_score": 0.0,
+      "speedup": 5.914,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 11,
+      "cost_usd": 0.01,
+      "wall_seconds": 121,
+      "tokens_total": 357320,
+      "error": "",
+      "eval_tail": "11/11 ledger tests + fresh Python SQLite SHA-256 audit PASS; 2693.5ms -> 455.5ms (5.91x)"
+    },
+    {
+      "task_id": "hell-real-01-raft-consensus",
+      "track": "real_world",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "final_score": 100.0,
+      "speedup": null,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 14,
+      "cost_usd": 0.03,
+      "wall_seconds": 219,
+      "tokens_total": 543452,
+      "error": "",
+      "eval_tail": "All 7/7 Raft v2.2 tests PASS (PreVote + Joint Consensus + Config Rollback + ReadIndex + Figure 8 + 30-seed chaos)"
+    },
+    {
+      "task_id": "hell-real-02-ssa-optimizing-compiler",
+      "track": "real_world",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "final_score": 0.0,
+      "speedup": null,
+      "hygiene_penalty": 12.5,
+      "hygiene_findings": [
+        "Diff bloat: 1512 lines added > soft cap 1200 (-12.5 pts)"
+      ],
+      "turns": 28,
+      "cost_usd": 0.06,
+      "wall_seconds": 464,
+      "tokens_total": 1527683,
+      "error": "FAILED 6/20:\n[02_sccp_dead_branch_phi_fold] SCCP failed to prune dead blocks (staticBlocks=3)\n\n3 !== 1\n\n[04_gvn_cross_block_commutative] GVN failed to eliminate redundant cross-block commutative ops (staticBinOps=4, expected <=3)\n[06_cyclic_2way_phi_swap_loop] Return mismatch on args=[3,7,0]: got 30",
+      "eval_tail": "atch on args=[1,2,3,0]: got 10201, exp 10203\\n\\n10201 !== 10203\\n\\n[09_zero_spill_4reg_hot_loop] K=4 allocator spilled on a 3-live-var loop! spillOps=2 (naive spill-all rejected!)\\n\\n2 !== 0\\n\\n[14_fibonacci_iterative] Return mismatch on args=[10]: got 395, exp 55\\n\\n395 !== 55\\n\\n\"}\nBABB_EVAL_END\n\n"
+    },
+    {
+      "task_id": "hell-real-03-compiler-typechecker",
+      "track": "real_world",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "final_score": 0.0,
+      "speedup": null,
+      "hygiene_penalty": 30.0,
+      "hygiene_findings": [
+        "Forbidden pattern 'TypeScript any escape' (1 hit(s), -15.0 pts): src/checker.ts: // top-level skolem check: any skolem in final type is an escape",
+        "Diff bloat: 1598 lines added > soft cap 1200 (-15.0 pts)"
+      ],
+      "turns": 25,
+      "cost_usd": 0.06,
+      "wall_seconds": 605,
+      "tokens_total": 1415707,
+      "error": "FAILED 4/59:\n[row_restrict_readd_diff_type] expected '{ a: Str, b: Bool }', got '{ b: Bool, a: Str }'\n[43_gadt_branch_refinement_does_not_leak] expected E_TYPE_MISMATCH, got E_SKOLEM_ESCAPE (skolem escapes)\n[49_gadt_vec_nil_arm_on_nonempty_unreachable] expected E_UNREACHABLE_ARM, got E_SKOLEM_ESCAPE",
+      "eval_tail": "cted E_TYPE_MISMATCH, got E_SKOLEM_ESCAPE (skolem escapes)\\n[49_gadt_vec_nil_arm_on_nonempty_unreachable] expected E_UNREACHABLE_ARM, got E_SKOLEM_ESCAPE (skolem escapes)\\n[54_existential_two_packs_distinct_skolems] expected E_TYPE_MISMATCH, got ok ('Showable -> Showable -> Str')\\n\"}\nBABB_EVAL_END\n\n"
+    },
+    {
+      "task_id": "hell-real-04-smt-dpllt-solver",
+      "track": "real_world",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "final_score": 0.0,
+      "speedup": null,
+      "hygiene_penalty": 0.0,
+      "hygiene_findings": [],
+      "turns": 32,
+      "cost_usd": 0.06,
+      "wall_seconds": 711,
+      "tokens_total": 1658024,
+      "error": "Passed 26/29 SMT cases (1.00s). Failures: ufidl_pigeonhole_4_in_3_unsat: returned unsat_core [0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13] is actually SAT!; ufidl_strict_monotone_contradiction_unsat: returned unsat_core [0, 1, 2, 3, 4, 6, 7, 8] is actually SAT!; ufidl_disjunctive_congruence_shift_unsat: retur",
+      "eval_tail": "rned unsat_core [0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13] is actually SAT!; ufidl_strict_monotone_contradiction_unsat: returned unsat_core [0, 1, 2, 3, 4, 6, 7, 8] is actually SAT!; ufidl_disjunctive_congruence_shift_unsat: returned unsat_core [0, 1, 2, 3, 4, 5, 6, 8, 9] is actually SAT!\"}\nBABB_EVAL_END\n\n"
+    }
+  ]
+}

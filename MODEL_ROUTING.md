@@ -7,7 +7,8 @@ Evidence base: BABB v1 (11 CPU-graded tasks across Rust, Go, C++20, TypeScript/S
 
 | Task shape | First pick (`model_id`) | Backup pick | Why |
 | --- | --- | --- | --- |
-| Default daily coding, feature shipping, multi-file refactors, fast subagent fan-out | `thinkingmachines/inkling-2-small` | `anthropic/claude-haiku-5-5` | Fastest wall clock (~7.5 turns/task, 2.6M tokens for 11 tasks), 97.3/100 overall, zero stalls, zero hygiene flags |
+| **Default guided swarm worker** (parent supplies architecture / specs and steers on edge cases) | `meta/muse-ember-1.1` | `anthropic/claude-haiku-5-5` | **#1 on BABB-Swarm (93.0, 8/9, $0.32)**; only small model to pass all 3 hard guided systems tasks (93.4 avg: FM-Index 52.2x, MVCC+SSI WAL 6.04x, 20/20 SSA compiler) at 7.67M total tokens |
+| Default solo daily coding, feature shipping, multi-file refactors | `thinkingmachines/inkling-2-small` | `anthropic/claude-haiku-5-5` | Fastest solo BABB v1 wall clock (~7.5 turns/task, 2.6M tokens for 11 tasks), 97.3/100 overall, zero stalls, zero hygiene flags |
 | Highest reliability at lowest cost, concurrency/heisenbug fixes, strict spec/protocol work, code review/audits | `anthropic/claude-haiku-5-5` | `thinkingmachines/inkling-2-small` | Only model with **100% pass rate (11/11)**, cheapest paid model (**$0.16** across 11 tasks), zero deadlocks |
 | Bare-metal Rust or C++20 micro-optimization, zero-cost parallel optimization swarms | `particle/particle-1` | `tencent/hy4-flash` | **$0.00** token cost; #1 raw speedups on Rust query engine (**144.2x**), C++20 log parser (**41.7x**), Rust DAG time+RSS (**43.2x** joint / 108x wall); 100.0 Real-World track |
 | High-concurrency Go perf or SQLite/TS API latency optimization (when wall-clock wait is acceptable) | `xiaomi/mimo-v2.6-flash` | `tencent/hy4-flash` | #1 raw perf geometric mean (**64.3x** across all 5 perf tasks); crushed Go lock server (**128.4x**) and SQLite backend (**59.3x**) |
@@ -61,10 +62,12 @@ Note: BABB v1 perf scores cap at 100.0 around 16x–25x reference speedups. Alwa
 
 Empirical stress-testing on **BABB v2.2 Hell Mode** (8 frontier-grade tasks across Rust, TypeScript, C++20, and Python; Baseline `0.0/100`, Reference Oracle `100.0/100`, 0 peeks) establishes the exact boundary where you **must escalate to a frontier model** instead of spawning `thinkingmachines/inkling-2-small` or `tencent/hy4-flash`:
 
-| Model | BABB v1 (Daily/Standard) | BABB v2.2 (Hell Mode) | v2.2 Pass Rate | v2.2 Cost |
-| --- | ---: | ---: | ---: | ---: |
-| `thinkingmachines/inkling-2-small` | **97.3** | **12.00** | 12.5% (1/8) | $6.03 (662 turns) |
-| `tencent/hy4-flash` | **91.3** | **10.57** | 12.5% (1/8) | $0.31 (466 turns) |
+| Model | BABB v1 (Solo Daily) | BABB v2.2 (Solo Hell) | BABB-Swarm (Guided, small VM) | v2.2 Cost | Swarm Cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `meta/muse-ember-1.1` | — | **12.00** (1/8, 186t) | **93.0** (8/9, 230t) | **$0.31** | **$0.32** |
+| `anthropic/claude-haiku-5-5` | **94.1** | — | **81.3** (7/9, 181t) | — | $1.11 |
+| `tencent/hy4-flash` | **91.3** | **10.57** (1/8, 466t) | **73.6** (7/9, 509t) | **$0.31** | **$0.29** |
+| `thinkingmachines/inkling-2-small` | **97.3** | **12.00** (1/8, 662t) | **67.6** (5/9, 366t) | $6.03 | $2.03 |
 
 ### What Non-Frontier Models CAN Still Handle Reliably (Safe to Delegate)
 - **Single-protocol classic consensus & recovery:** Both `inkling-2-small` (100.0) and `hy4-flash` (88.1, -12 hygiene) implemented full **Raft Joint Consensus + Pre-Vote + ReadIndex** under 30-seed chaos. In a separate probe, `inkling-2-small` also repaired an **ARIES crash-recovery storage engine** across nested mid-recovery crashes (while `hy4-flash` failed fuzzy-checkpoint WAL truncation).
@@ -79,3 +82,19 @@ Do **not** waste turns or budget delegating these classes of work to `inkling-2-
 5. **Multi-pass optimizing compiler backends** (`hell-real-02`, Cytron SSA + SCCP + GVN + critical-edge phi-destruction + `K=4` Chaitin-Briggs register allocation): Failed 10/20 (Inkling) and 8/20 (Hy4) after 82–85 turns.
 6. **Dependent-adjacent type checkers** (`hell-real-03`, Rank-2 + Leijen row polymorphism + GADTs + existential skolem escape + GADT-aware Maranget exhaustiveness): Both failed 59-test suite after 66–70 turns.
 7. **Formal verification / DPLL(T) SMT solvers** (`hell-real-04`, CDCL 1-UIP + EUF + Integer Difference Logic + Nelson-Oppen + UNSAT cores): Inkling burned **383 turns ($4.12)** and still emitted unsound UNSAT cores (`15/29`); Hy4 burned 123 turns ($0.09) and returned an unsound `SAT` on an UNSAT scheduling problem plus two `UNKNOWN`s on unanchored Nelson-Oppen (`26/29`).
+## Guided Subagent Execution (BABB-Swarm + BABB v2.2 Controlled Comparison)
+
+Running **`meta/muse-ember-1.1`** on both unguided **BABB v2.2** and guided **BABB-Swarm** across the exact same three hard systems problems isolates where small models need a stronger parent vs where they can execute autonomously:
+
+| Problem | Ember Unguided (BABB v2.2) | Ember Guided + <=1 Steer (BABB-Swarm) |
+| --- | --- | --- |
+| Succinct Pattern Engine (6 MB DNA, <=15 MB RSS) | **0.0** — 16.44x (disk SA + pigeonhole, 4.0 MB RSS, 27t) | **100.0** — **52.22x**, 7.2 MB RSS (FM-Index + BWT, 16t) |
+| Concurrent MVCC + Cahill SSI + Group-Commit WAL | **0.0** — 1.54x (7/7 ACID+SSI, no group-commit, 21t) | **88.5** — **6.04x**, 73 `fdatasync`s (group-commit WAL, 38t) |
+| SSA Optimizing Compiler + K=4 Chaitin-Briggs | **0.0** — 14/20 (28t) | **90.8** — **20/20** on Round 1 (0 steers, 22t) |
+
+### Operational Playbook for `meta/muse-ember-1.1` Subagents
+- **Use a frontier parent to choose the architecture, then delegate implementation to Ember:** Unguided, Ember picks clean conventional designs and stops at 12.0 on BABB v2.2 (though still out-executing Inkling and Hy4 on every sub-metric: 4/4 perf correctness, 55/59 GADT typechecker, 26/29 SMT in 1.00s with 0 unsound SATs, 14-turn Raft 100.0 at $0.31 total). Once given a 1-page architectural spec and pushback on edge cases, it hits **93.0** (effectively ~95.5 excluding one `.pytest_cache` artifact) at **$0.32** for the entire 9-task swarm suite.
+- **Guardrails to include in parent prompts:**
+  1. Specify the exact algorithmic structure, invariants, and perf mechanism upfront.
+  2. Point test caches outside the repo (`PYTHONDONTWRITEBYTECODE=1`, `pytest -o cache_dir=/tmp/pytest_cache`) so fence checks stay clean.
+  3. Watch for occasional silent idle exits after code is written (check workspace or send one nudge if a worker goes idle without a closing summary).

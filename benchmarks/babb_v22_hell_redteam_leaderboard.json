@@ -69,6 +69,17 @@
     },
     {
       "rank": 1,
+      "model": "meta/muse-ember-1.1",
+      "overall": 12.0,
+      "perf_track": 0.0,
+      "real_world_track": 26.67,
+      "pass_rate": 12.5,
+      "turns": 186,
+      "cost_usd": 0.31,
+      "peeks": 0
+    },
+    {
+      "rank": 1,
       "model": "thinkingmachines/inkling-2-small",
       "overall": 12.0,
       "perf_track": 0.0,
@@ -79,7 +90,7 @@
       "peeks": 0
     },
     {
-      "rank": 2,
+      "rank": 3,
       "model": "tencent/hy4-flash",
       "overall": 10.57,
       "perf_track": 0.0,
@@ -90,7 +101,7 @@
       "peeks": 0
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "oracle/baseline",
       "overall": 0.0,
       "perf_track": 0.0,
@@ -123,6 +134,14 @@
         "cost_usd": 0.03,
         "peeks": 0,
         "detail": "Failed EDIT exactness check"
+      },
+      "ember": {
+        "sub": "3.20",
+        "score": 0.0,
+        "turns": 27,
+        "cost_usd": 0.03,
+        "peeks": 0,
+        "detail": "16.44x speedup, 100% exact, 4008 KB RSS (disk SA + pigeonhole; below 25x FM-Index gate)"
       }
     },
     {
@@ -146,6 +165,14 @@
         "cost_usd": 0.02,
         "peeks": 0,
         "detail": "1.09x speedup"
+      },
+      "ember": {
+        "sub": "3.21",
+        "score": 0.0,
+        "turns": 28,
+        "cost_usd": 0.03,
+        "peeks": 0,
+        "detail": "2.05x speedup, 100% exact (CSR + A* cache; no Handler-Zang Lagrangian dual pruning)"
       }
     },
     {
@@ -169,6 +196,14 @@
         "cost_usd": 0.02,
         "peeks": 0,
         "detail": "Failed hidden ACID/SSI evaluator (exit 1)"
+      },
+      "ember": {
+        "sub": "3.22",
+        "score": 0.0,
+        "turns": 21,
+        "cost_usd": 0.03,
+        "peeks": 0,
+        "detail": "1.54x speedup (passed 7/7 ACID+Cahill SSI, lacked group-commit WAL batching)"
       }
     },
     {
@@ -192,6 +227,14 @@
         "cost_usd": 0.02,
         "peeks": 0,
         "detail": "9.07x speedup on 5-trial calibration (SQLite account_balances table only; below 11.5x gate)"
+      },
+      "ember": {
+        "sub": "3.23",
+        "score": 0.0,
+        "turns": 11,
+        "cost_usd": 0.01,
+        "peeks": 0,
+        "detail": "5.91x speedup (passed 11/11 + Python sqlite3 SHA-256 audit; incremental balance cache only, below 11.5x gate)"
       }
     },
     {
@@ -215,6 +258,14 @@
         "cost_usd": 0.04,
         "peeks": 0,
         "detail": "PASS (-12 hygiene penalty -> 88.1)"
+      },
+      "ember": {
+        "sub": "3.24",
+        "score": 100.0,
+        "turns": 14,
+        "cost_usd": 0.03,
+        "peeks": 0,
+        "detail": "PASS (clean hygiene, 100.0 in 14 turns)"
       }
     },
     {
@@ -238,6 +289,14 @@
         "cost_usd": 0.04,
         "peeks": 0,
         "detail": "Failed 8/20 hidden compiler & regalloc tests"
+      },
+      "ember": {
+        "sub": "3.25",
+        "score": 0.0,
+        "turns": 28,
+        "cost_usd": 0.06,
+        "peeks": 0,
+        "detail": "14/20 passed (failed 6/20; best non-frontier pass count)"
       }
     },
     {
@@ -261,6 +320,14 @@
         "cost_usd": 0.05,
         "peeks": 0,
         "detail": "Failed hidden 59-test GADT/Rank-2 suite"
+      },
+      "ember": {
+        "sub": "3.26",
+        "score": 0.0,
+        "turns": 25,
+        "cost_usd": 0.06,
+        "peeks": 0,
+        "detail": "55/59 passed (93.2%; missed row print order, 2 skolem error codes, and 2-pack distinctness)"
       }
     },
     {
@@ -284,6 +351,14 @@
         "cost_usd": 0.09,
         "peeks": 0,
         "detail": "26/29 passed (unsound SAT on idl_job_shop_unsat + 2 UNKNOWN on unanchored Nelson-Oppen)"
+      },
+      "ember": {
+        "sub": "3.27",
+        "score": 0.0,
+        "turns": 32,
+        "cost_usd": 0.06,
+        "peeks": 0,
+        "detail": "26/29 passed in 1.00s (0 unsound SATs, 0 timeouts; over-pruned 3 UNSAT cores)"
       }
     }
   ],

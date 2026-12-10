@@ -8,12 +8,13 @@ BABB evaluates AI coding models on genuinely hard systems, performance, and form
 
 ## Verified BABB v2.2 Leaderboard
 
-All runs verified on 4-core x86_64 Linux with paired interleaved A/B timing, strict isolated workspaces, and **0 transcript peeks** across all 16 evaluated subagents.
+All runs verified on 4-core x86_64 Linux with paired interleaved A/B timing, strict isolated workspaces, and **0 transcript peeks** across all 24 evaluated subagents.
 
 | Model | Overall | Perf (55%) | Real-World (45%) | Pass Rate | Total Turns | LLM Cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `oracle/reference` | **100.0** | 100.0 | 100.0 | 100.0% (8/8) | - | - |
-| `thinkingmachines/inkling-2-small` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | 670 | $6.03 |
+| `meta/muse-ember-1.1` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | **186** | **$0.31** |
+| `thinkingmachines/inkling-2-small` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | 662 | $6.03 |
 | `tencent/hy4-flash` | **10.57** | 0.0 | 23.5 | 12.5% (1/8) | 466 | $0.31 |
 | `oracle/baseline` | **0.0** | 0.0 | 0.0 | 0.0% (0/8) | - | - |
 
