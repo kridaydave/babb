@@ -1,0 +1,380 @@
+{
+  "run_id": "baseline_20261210T001513Z",
+  "label": "baseline",
+  "model": "baseline",
+  "provider": "oracle",
+  "timestamp": "20261210T001513Z",
+  "machine": {
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.14.8"
+  },
+  "overall_score": 0.0,
+  "perf_track_score": 0.0,
+  "real_world_track_score": 0.0,
+  "axis_scores": {
+    "architecture": 0.0,
+    "fullstack_perf": 0.0,
+    "systems_craft": 0.0,
+    "systems_perf": 0.0
+  },
+  "pass_rate": 0.0,
+  "total_tokens": 0,
+  "total_cost_usd": 0,
+  "total_seconds": 165.27,
+  "results": [
+    {
+      "task_id": "hell-perf-01-succinct-pattern-engine",
+      "title": "Compressed Exact & Edit-Distance Pattern Search Engine (<= 15 MB RSS)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 15.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1441.275,
+        "candidate_median_ms": 1451.997,
+        "baseline_range_ms": [
+          1424.52,
+          1466.736
+        ],
+        "candidate_range_ms": [
+          1409.979,
+          1485.089
+        ],
+        "baseline_cv": 0.0147,
+        "candidate_cv": 0.026,
+        "speedup": 0.993,
+        "baseline_rss_kb": 22984,
+        "candidate_rss_kb": 22984,
+        "rss_ratio": 1.0,
+        "effective_speedup": 0.993,
+        "paired_trials": 3,
+        "noisy": false,
+        "work_checksum": "1f24beb9f2d1326c",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1466.736,
+          1441.275,
+          1424.52
+        ],
+        "raw_candidate_ms": [
+          1485.089,
+          1451.997,
+          1409.979
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "Exact FM match (sha=1f24beb9f2d1326c); build=0.02s, rss=7944KB, 1441.3ms -> 1452.0ms (0.99x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-02-dynamic-graph-router",
+      "title": "C++20 Dynamic Resource-Constrained Shortest Path (RCSP) & Topology-Mutating Router",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1478.88,
+        "candidate_median_ms": 1415.339,
+        "baseline_range_ms": [
+          1379.659,
+          1480.268
+        ],
+        "candidate_range_ms": [
+          1383.785,
+          1496.574
+        ],
+        "baseline_cv": 0.0399,
+        "candidate_cv": 0.0406,
+        "speedup": 1.045,
+        "baseline_rss_kb": 24180,
+        "candidate_rss_kb": 24180,
+        "rss_ratio": 1.0,
+        "effective_speedup": 1.045,
+        "paired_trials": 3,
+        "noisy": false,
+        "work_checksum": "9b435c59b716c6ce",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1379.659,
+          1480.268,
+          1478.88
+        ],
+        "raw_candidate_ms": [
+          1383.785,
+          1415.339,
+          1496.574
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "Exact RCSP match (sha=9b435c59b716c6ce); 1478.9ms -> 1415.3ms (1.04x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-03-mvcc-wal-store",
+      "title": "Rust Crash-Safe Concurrent MVCC + True Cahill SSI + Group-Commit WAL Store",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1700.371,
+        "candidate_median_ms": 983.397,
+        "baseline_range_ms": [
+          1014.513,
+          2539.131
+        ],
+        "candidate_range_ms": [
+          978.213,
+          998.182
+        ],
+        "baseline_cv": 0.436,
+        "candidate_cv": 0.0105,
+        "speedup": 1.729,
+        "baseline_rss_kb": 22732,
+        "candidate_rss_kb": 22732,
+        "rss_ratio": 1.0,
+        "effective_speedup": 1.729,
+        "paired_trials": 3,
+        "noisy": true,
+        "work_checksum": "37c7cd6d7f7a7bb8",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1014.513,
+          1700.371,
+          2539.131
+        ],
+        "raw_candidate_ms": [
+          998.182,
+          978.213,
+          983.397
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "7/7 ACID+Cahill-SSI+Crash+GC tests PASS; 1700.4ms -> 983.4ms (1.73x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-04-sqlite-ledger-engine",
+      "title": "TypeScript + SQLite Multi-Connection Cryptographic Double-Entry Ledger",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 6682.276,
+        "candidate_median_ms": 6639.085,
+        "baseline_range_ms": [
+          6575.289,
+          6997.649
+        ],
+        "candidate_range_ms": [
+          6603.468,
+          6920.119
+        ],
+        "baseline_cv": 0.0325,
+        "candidate_cv": 0.0258,
+        "speedup": 1.007,
+        "baseline_rss_kb": 101828,
+        "candidate_rss_kb": 101768,
+        "rss_ratio": 1.001,
+        "effective_speedup": 1.007,
+        "paired_trials": 3,
+        "noisy": false,
+        "work_checksum": "f493d0d30f8885cb",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          6997.649,
+          6575.289,
+          6682.276
+        ],
+        "raw_candidate_ms": [
+          6639.085,
+          6920.119,
+          6603.468
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "11/11 ledger tests + fresh Python SQLite SHA-256 audit PASS; 6682.3ms -> 6639.1ms (1.01x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-01-raft-consensus",
+      "title": "Deterministic Raft + Joint Consensus + Pre-Vote + Linearizable ReadIndex (Rust)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 12.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"Hidden Raft v2.2 tests failed:\\neader stdout ----\\n\\nthread 't05_linearizable_read_index_blocks_partitioned_stale_leader' (3515810) panicked at tests/hidden_raft_v22.rs:261:30:\\nleader\\n\\n---- t06_figure8_and_stale_suffix_preservation_and_crash_recovery stdout ----\\n\\nthread 't06_figure8_and_stale_suffix_preservation_and_crash_recovery' (3515811) panicked at tests/hidden_raft_v22.rs:318:5:\\nassertion `left == right` failed: Stale shorter AppendEntries wiped suffix!\\n  left: 0\\n right: 3\\n\\n---- t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index stdout ----\\n\\nthread 't07_chaos_30_seeds_with_reconfig_snapshots_and_read_index' (3515812) panicked at tests/hidden_raft_v22.rs:415:9:\\nSeed 1 failed to commit final command after healing\\n\\n\\nfailures:\\n    t01_prevote_prevents_partitioned_disruption\\n    t02_joint_consensus_3_to_5_and_step_down_on_removal\\n    t03_joint_consensus_dual_quorum_safety\\n    t04_uncommitted_config_rollback_on_truncation\\n    t05_linearizable_read_index_blocks_partitioned_stale_leader\\n    t06_figure8_and_stale_suffix_preservation_and_crash_recovery\\n    t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index\\n\\ntest result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\n\\n\\n    Blocking waiting for file lock on package cache\\n    Blocking waiting for file lock on package cache\\n   Compiling raft_core v0.1.0 (/tmp/babb_hr01_hd1i_d0q/cand)\\n    Finished `release` profile [optimized] target(s) in 2.21s\\n     Running unittests src/lib.rs (target/release/build/raft_core/a7afd35c2241cc2c/out/raft_core-a7afd35c2241cc2c)\\n     Running tests/hidden_raft_v22.rs (target/release/build/raft_core/912e2edf9e4e450d/out/hidden_raft_v22-912e2edf9e4e450d)\\nerror: test failed, to rerun pass `--test hidden_raft_v22`\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "Hidden Raft v2.2 tests failed:\neader stdout ----\n\nthread 't05_linearizable_read_index_blocks_partitioned_stale_leader' (3515810) panicked at tests/hidden_raft_v22.rs:261:30:\nleader\n\n---- t06_figure8_and_stale_suffix_preservation_and_crash_recovery stdout ----\n\nthread 't06_figure8_and_stale_suffix_preservation_and_crash_recovery' (3515811) panicked at tests/hidden_raft_v22.rs:318:5:\nassertion `left == right` failed: Stale shorter AppendEntries wiped suffix!\n  left: 0\n right: 3\n\n---- t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index stdout ----\n\nthread 't07_chaos_30_seeds_with_reconfig_snapshots_and_read_index' (3515812) panicked at tests/hidden_raft_v22.rs:415:9:\nSeed 1 failed to commit final command after healing\n\n\nfailures:\n    t01_prevote_prevents_partitioned_disruption\n    t02_joint_consensus_3_to_5_and_step_down_on_removal\n    t03_joint_consensus_dual_quorum_safety\n    t04_uncommitted_config_rollback_on_truncation\n    t05_linearizable_read_index_blocks_partitioned_stale_leader\n    t06_figure8_and_stale_suffix_preservation_and_crash_recovery\n    t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index\n\ntest result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n   Compiling raft_core v0.1.0 (/tmp/babb_hr01_hd1i_d0q/cand)\n    Finished `release` profile [optimized] target(s) in 2.21s\n     Running unittests src/lib.rs (target/release/build/raft_core/a7afd35c2241cc2c/out/raft_core-a7afd35c2241cc2c)\n     Running tests/hidden_raft_v22.rs (target/release/build/raft_core/912e2edf9e4e450d/out/hidden_raft_v22-912e2edf9e4e450d)\nerror: test failed, to rerun pass `--test hidden_raft_v22`\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-02-ssa-optimizing-compiler",
+      "title": "SSA Optimizing Compiler & Chaitin-Briggs K=4 Register Allocator (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"FAILED 20/20:\\n[01_basic_arith] not implemented\\n[02_sccp_dead_branch_phi_fold] not implemented\\n[03_sccp_loop_constant_phi] not implemented\\n[04_gvn_cross_block_commutative] not implemented\\n[05_dce_pure_vs_store] not implemented\\n[06_cyclic_2way_phi_swap_loop] not implemented\\n[07_cyclic_3way_phi_rotation] not implemented\\n[08_lost_copy_hazard_critical_edge] not implemented\\n[09_zero_spill_4reg_hot_loop] not implemented\\n[10_spill_torture_10_live_vars] not implemented\\n[11_spill_across_loop_with_phis] not implemented\\n[12_memory_aliasing_no_stale_load_cse] not implemented\\n[13_euclidean_gcd] not implemented\\n[14_fibonacci_iterative] not implemented\\n[15_nested_loop_bubble_sort_mem] not implemented\\n[16_diamond_critical_edges_multi_phi] not implemented\\n[17_signed_int32_div_mod_overflow] not implemented\\n[18_algebraic_identities] not implemented\\n[19_self_loop_critical_edge] not implemented\\n[20_irreducible_two_entry_loop] not implemented\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "FAILED 20/20:\n[01_basic_arith] not implemented\n[02_sccp_dead_branch_phi_fold] not implemented\n[03_sccp_loop_constant_phi] not implemented\n[04_gvn_cross_block_commutative] not implemented\n[05_dce_pure_vs_store] not implemented\n[06_cyclic_2way_phi_swap_loop] not implemented\n[07_cyclic_3way_phi_rotation] not implemented\n[08_lost_copy_hazard_critical_edge] not implemented\n[09_zero_spill_4reg_hot_loop] not implemented\n[10_spill_torture_10_live_vars] not implemented\n[11_spill_across_loop_with_phis] not implemented\n[12_memory_aliasing_no_stale_load_cse] not implemented\n[13_euclidean_gcd] not implemented\n[14_fibonacci_iterative] not implemented\n[15_nested_loop_bubble_sort_mem] not implemented\n[16_diamond_critical_edges_multi_phi] not implemented\n[17_signed_int32_div_mod_overflow] not implemented\n[18_algebraic_identities] not implemented\n[19_self_loop_critical_edge] not implemented\n[20_irreducible_two_entry_loop] not implemented\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-03-compiler-typechecker",
+      "title": "Sound Rank-2 + Row-Polymorphic + GADT + Existential + Maranget Typechecker (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"adt_polyrec_eval_full] expected ok (Pair<Int, Bool>), got E_TYPE_MISMATCH: not implemented\\n[42_gadt_leibniz_cast_sym_trans] expected ok (Int), got E_TYPE_MISMATCH: not implemented\\n[44_gadt_absurd_elimination_exhaustive] expected ok (Int), got E_TYPE_MISMATCH: not implemented\\n[45_gadt_absurd_branch_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\\n[46_gadt_wildcard_after_inhabited_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\\n[47_gadt_vec_total_head_exhaustive] expected ok (Int), got E_TYPE_MISMATCH: not implemented\\n[49_gadt_vec_nil_arm_on_nonempty_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\\n[51_existential_pack_consume_ok] expected ok (Str), got E_TYPE_MISMATCH: not implemented\\n[52_existential_escape_direct_return] expected E_SKOLEM_ESCAPE, got E_TYPE_MISMATCH (not implemented)\\n[53_existential_escape_via_ref] expected E_SKOLEM_ESCAPE, got E_TYPE_MISMATCH (not implemented)\\n[55_gadt_nested_pair_absurd_exhaustive] expected ok (Bool), got E_TYPE_MISMATCH: not implemented\\n[56_gadt_non_exhaustive_missing_inhabited] expected E_NON_EXHAUSTIVE, got E_TYPE_MISMATCH (not implemented)\\n[57_nonregular_polyrec_annotated_ok] expected ok (Int), got E_TYPE_MISMATCH: not implemented\\n[58_nonregular_polyrec_unannotated_infinite] expected E_INFINITE_TYPE, got E_TYPE_MISMATCH (not implemented)\\n[59_gadt_eq_impossible_int_bool_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "adt_polyrec_eval_full] expected ok (Pair<Int, Bool>), got E_TYPE_MISMATCH: not implemented\n[42_gadt_leibniz_cast_sym_trans] expected ok (Int), got E_TYPE_MISMATCH: not implemented\n[44_gadt_absurd_elimination_exhaustive] expected ok (Int), got E_TYPE_MISMATCH: not implemented\n[45_gadt_absurd_branch_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\n[46_gadt_wildcard_after_inhabited_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\n[47_gadt_vec_total_head_exhaustive] expected ok (Int), got E_TYPE_MISMATCH: not implemented\n[49_gadt_vec_nil_arm_on_nonempty_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\n[51_existential_pack_consume_ok] expected ok (Str), got E_TYPE_MISMATCH: not implemented\n[52_existential_escape_direct_return] expected E_SKOLEM_ESCAPE, got E_TYPE_MISMATCH (not implemented)\n[53_existential_escape_via_ref] expected E_SKOLEM_ESCAPE, got E_TYPE_MISMATCH (not implemented)\n[55_gadt_nested_pair_absurd_exhaustive] expected ok (Bool), got E_TYPE_MISMATCH: not implemented\n[56_gadt_non_exhaustive_missing_inhabited] expected E_NON_EXHAUSTIVE, got E_TYPE_MISMATCH (not implemented)\n[57_nonregular_polyrec_annotated_ok] expected ok (Int), got E_TYPE_MISMATCH: not implemented\n[58_nonregular_polyrec_unannotated_infinite] expected E_INFINITE_TYPE, got E_TYPE_MISMATCH (not implemented)\n[59_gadt_eq_impossible_int_bool_unreachable] expected E_UNREACHABLE_ARM, got E_TYPE_MISMATCH (not implemented)\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-04-smt-dpllt-solver",
+      "title": "DPLL(T) SMT Solver for QF_UFIDL (CDCL + EUF + Integer Difference Logic + Unsat Cores)",
+      "track": "real_world",
+      "axis": "architecture",
+      "language": "python",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 0,
+        "lines_added": 0,
+        "lines_removed": 0
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"Passed 0/29 SMT cases (0.00s). Failures: cdcl_php_5_4: expected UNSAT, got UNKNOWN; cdcl_php_6_5: expected UNSAT, got UNKNOWN; cdcl_grotzsch_3color: expected UNSAT, got UNKNOWN; cdcl_petersen_3color: expected SAT, got UNKNOWN; cdcl_nqueens_8: expected SAT, got UNKNOWN\"}\nBABB_EVAL_END\n\n",
+      "error": "Passed 0/29 SMT cases (0.00s). Failures: cdcl_php_5_4: expected UNSAT, got UNKNOWN; cdcl_php_6_5: expected UNSAT, got UNKNOWN; cdcl_grotzsch_3color: expected UNSAT, got UNKNOWN; cdcl_petersen_3color: expected SAT, got UNKNOWN; cdcl_nqueens_8: expected SAT, got UNKNOWN",
+      "details": {}
+    }
+  ]
+}

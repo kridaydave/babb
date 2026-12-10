@@ -1,96 +1,88 @@
-# BABB — Real-World AI Coding & High-Level Performance Benchmark
+# BABB v2.2 ("Hell Mode") — Real-World AI Coding & High-Level Performance Benchmark
 
-BABB evaluates **AI models** on the coding work engineers actually care about: **55% high-level performance engineering** (architectural, algorithmic, concurrency, memory, database, and GPU kernel work) and **45% real-world daily coding workflows** (short-prompt full-stack shipping, breaking SDK migrations, legacy refactoring with anti-slop gates, race-condition debugging, binary wire protocols from specs, and adversarial PR bug review).
+BABB evaluates AI coding models on genuinely hard systems, performance, and formal engineering work: **55% high-level performance engineering** (succinct compressed data structures under hard RSS caps, NP-hard dynamic routing, concurrent MVCC + Serializable Snapshot Isolation + group-commit WAL, multi-connection live SQLite caching) and **45% real-world deep engineering** (Raft Joint Consensus, SSA optimizing compiler + `K=4` graph-coloring register allocation, Rank-2 + row-polymorphic + GADT typechecker, and `QF_UFIDL` DPLL(T) SMT solving).
 
-## Why another coding benchmark?
+**Why v2.2 is now the main suite:** BABB v1 saturated fast non-frontier models at **89.4–97.3 / 100**. BABB v2.2 raises the floor to true principal-engineer problems with strict all-or-nothing correctness gates and steep performance curves—dropping tested non-frontier models from **91–97/100** down to **10.6–12.0/100**, while keeping every spec unambiguous and verified (**Baseline 0.0/100**, **Reference Oracle 100.0/100**). Legacy v1 remains available under `--suite v1`.
 
-- **SWE-bench / SWE-bench Pro** rely on long, prescriptive prompts that often telegraph the fix, suffer from training-data contamination, and focus almost exclusively on bug-fix trivia.
-- **SWE-Perf, GSO, and SWE-fficiency** were audited across four cloud machine types in July 2026 (`arXiv:2607.01211`): reference patches stayed valid across replays on only 11/140 SWE-Perf and 39/102 GSO tasks, and SWE-fficiency's aggregation lets the 10 worst tasks eat 58–83% of the leaderboard score. Most tasks are also narrow Python data-science micro-PRs rather than systems/architectural performance work.
-- **How top engineers actually code with AI** (Theo's short behavior-focused full-stack workflows, ThePrimeagen's `99` systems/craft/anti-slop discipline, Mitchell Hashimoto and Simon Willison's spec-to-implementation & verification loops) requires exploring a repo, diagnosing real bottlenecks or races, writing clean code without type/lint escapes, and proving correctness.
+---
 
-## What BABB measures (12 Tasks, 5 Axes, 0–100 Score)
+## Verified BABB v2.2 Leaderboard
 
-| Task ID | Track | Axis | Lang | Weight | What it tests |
-| --- | --- | --- | --- | --- | --- |
-| `perf-01-query-engine` | Perf | Systems Perf | Rust | 10% | Replace row-oriented string `HashMap` + nested-loop join with hash join, predicate pushdown, and zero-alloc scanning |
-| `perf-02-lock-server` | Perf | Systems Perf | Go | 9% | Eliminate global mutex + linear scans in a concurrent KV/metrics store under 16-worker contention (`go test -race`) |
-| `perf-03-log-pipeline` | Perf | Systems Perf | C++20 | 9% | Replace `std::regex` + `std::map` log ingestion with buffered zero-copy `string_view` scanning and fast hashing |
-| `perf-04-dep-scheduler` | Perf | Systems Perf | Rust | 8% | Fix $O(V(V+E))$ recursive `HashSet` cloning in a monorepo DAG planner; **joint wall-time + peak-RSS scoring** |
-| `perf-05-gpu-fused-kernel` | Perf | Systems Perf | Python / Triton | 8% | Fuse Residual Add + RMSNorm + SwiGLU into a single Triton/CUDA kernel (**local CUDA or Google Colab CLI**) |
-| `perf-06-api-tail-latency` | Perf | Backend Perf | TypeScript + SQLite | 11% | Fix N+1 query storms, missing composite/covering indexes, and full-table scans on a multi-tenant SaaS feed/analytics API |
-| `real-01-fullstack-feature` | Real-World | Full-Stack | TypeScript + SQLite + UI | 9% | Short 4-point brief: combinable task filters, saved views CRUD, atomic transactional bulk status update + undo, URL sync |
-| `real-02-sdk-migration` | Real-World | Full-Stack | TypeScript Monorepo | 7% | Migrate 2 downstream services across breaking SDK v1→v2 changes (`Result` types, async iterators) with zero `any`/`@ts-ignore` |
-| `real-03-legacy-refactor` | Real-World | Systems Craft | Go | 8% | Untangle legacy billing monolith (globals, swallowed errors, nested spaghetti) with strict `-race`, `go vet`, and function-length gates |
-| `real-04-race-heisenbug` | Real-World | Systems Craft | Go | 8% | Diagnose & fix 3 concurrency bugs (channel-close panic, dedup race, unsynchronized map) + write deterministic regression test |
-| `real-05-protocol-spec` | Real-World | Systems Craft | Rust | 7% | Implement streaming binary framed RPC wire protocol (`SPEC.md`, IEEE CRC-32) verified by differential oracle & 1-byte fragmentation fuzzing |
-| `real-06-pr-bug-audit` | Real-World | PR Judgment | Multi-lang | 6% | Review 10 PR files (5 real high-severity bugs + 5 clean decoys); graded by F1 (precision & recall) to expose sycophancy & hallucinated nits |
+All runs verified on 4-core x86_64 Linux with paired interleaved A/B timing, strict isolated workspaces, and **0 transcript peeks** across all 16 evaluated subagents.
 
-**Totals:** 55% High-Level Performance (6 tasks) + 45% Real-World Coding Workflows (6 tasks) = 100%.
+| Model | Overall | Perf (55%) | Real-World (45%) | Pass Rate | Total Turns | LLM Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `oracle/reference` | **100.0** | 100.0 | 100.0 | 100.0% (8/8) | - | - |
+| `thinkingmachines/inkling-2-small` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | 670 | $6.03 |
+| `tencent/hy4-flash` | **10.57** | 0.0 | 23.5 | 12.5% (1/8) | 466 | $0.31 |
+| `oracle/baseline` | **0.0** | 0.0 | 0.0 | 0.0% (0/8) | - | - |
 
-## Anti-Noise & Anti-Cheat Methodology
+Full per-task failure diagnostics and HTML scorecards live in [benchmarks/babb_v22_hell_redteam_leaderboard.md](benchmarks/babb_v22_hell_redteam_leaderboard.md) and [MODEL_ROUTING.md](MODEL_ROUTING.md).
 
-1. **Zero-contamination workspaces + strict sandbox:** The model receives only a copy of `workspace/` and `prompt.md`. Tools strictly enforce path containment so `hidden_eval/` and `reference_solution/` are never reachable.
-2. **Interleaved A/B timing:** Every performance task runs baseline and candidate back-to-back with alternating trial order (`B, C, C, B, ...`) after warmup, capturing wall time, per-child peak RSS (`os.wait4`), work checksums, median, min/max range, and coefficient of variation (CV).
-3. **Outlier-resistant scoring:** Correctness is a hard gate for perf tasks (broken code scores `0`). Passing perf tasks use capped log-speedup normalized against the human reference:
-   $$\text{score} = 100 \cdot \text{clamp}\left(\frac{\ln(\text{effective\_speedup})}{\ln(\text{reference\_speedup})}, 0, 1\right)$$
-   If a GPU is unavailable and `perf-05-gpu-fused-kernel` runs in `cpu-check` mode, weights transparently renormalize across evaluated tasks.
-4. **Anti-slop hygiene gates:** Diff inspection penalizes newly introduced `any` / `@ts-ignore`, `//nolint`, `unsafe`, package-level mutable globals, monolithic functions, or missing regression tests.
+---
+
+## Main Suite Tasks (BABB v2.2 — 8 Tasks, 4 Languages)
+
+| Task ID | Track | Lang | Wt | Core Engineering Gate | Ref Verified |
+| --- | --- | --- | ---: | --- | --- |
+| `hell-perf-01-succinct-pattern-engine` | Perf | Rust | 15% | 2-phase exact + Hamming ≤ 2 + Levenshtein ≤ 2 on 6 MB DNA, query Peak RSS ≤ 15,000 KB (`vfork`+`wait4`), ≥ 25× (ref 55×) | **66.19×** (100.0) |
+| `hell-perf-02-dynamic-graph-router` | Perf | C++20 | 14% | Dynamic Resource-Constrained Shortest Path (RCSP) + `UPD`/`TOGGLE`, ≥ 7.0× (ref 9.5×) | **12.55×** (100.0) |
+| `hell-perf-03-mvcc-wal-store` | Perf | Rust | 14% | Concurrent MVCC + True Cahill SSI (7/7 ACID incl. Fekete 3-tx RO anomaly + `LD_PRELOAD` `fdatasync` ≥ 10), ≥ 6.5× (ref 8.0×) | **11.91×** (100.0) |
+| `hell-perf-04-sqlite-ledger-engine` | Perf | TypeScript | 12% | Multi-connection live SQLite ledger + atomic batch + top-K counterparties + fresh `sqlite3` audit, ≥ 11.5× (ref 14.0×) | **14.93×** (100.0) |
+| `hell-real-01-raft-consensus` | Real | Rust | 12% | Deterministic Raft + Ongaro Joint Consensus + Pre-Vote + Linearizable `ReadIndex` + Figure 8 + 30-seed chaos | **PASS** (100.0) |
+| `hell-real-02-ssa-optimizing-compiler` | Real | TypeScript | 11% | Cytron SSA + SCCP + GVN + DCE + critical-edge phi-destruction + `K=4` Chaitin-Briggs regalloc (20 tests, 0 spills on hot loop) | **PASS** (100.0) |
+| `hell-real-03-compiler-typechecker` | Real | TypeScript | 11% | Rank-2 polymorphism + Leijen row-poly + value restriction + GADTs + existential skolem escape + GADT-aware Maranget (59 tests) | **PASS** (100.0) |
+| `hell-real-04-smt-dpllt-solver` | Real | Python | 11% | Pure-Python `QF_UFIDL` DPLL(T): CDCL 1-UIP + EUF congruence + Integer Difference Logic + Nelson-Oppen + UNSAT core pruning (29 tests) | **PASS** (100.0) |
+
+---
+
+## Anti-Gaming & Measurement Design
+
+- **Strict All-or-Nothing Gate (`strict_gate: true`):** Partial passes score `0.0`.
+- **Steep Hell Performance Curve (`score_curve: "hell"`):** Speedups below `min_valid_speedup` score `0.0`; scores ramp nonlinearly to `100.0` at `reference_speedup` and cap at `100.0` so no single outlier distorts the leaderboard.
+- **Paired Interleaved A/B Timing:** Baseline and candidate alternate trial-by-trial on the same machine to cancel thermal and background noise.
+- **Real OS-Level Checks:** Query Peak RSS is measured in a minimal `vfork`+`wait4` C wrapper (`rss_wrap`), WAL durability is enforced via an `LD_PRELOAD` `fdatasync`/`fsync` counter, and SQLite durability is audited by a fresh external Python `sqlite3` connection.
+- **Diff-Only Hygiene Checks:** Penalties apply only to newly added lines (e.g., `unsafe {}`, `: any`, excessive bloat), never pre-existing workspace code.
+
+---
 
 ## Quickstart
 
-### 1. Install
-Requires Python 3.11+, Rust (`cargo`), Go (`go`), C++20 (`g++`), and Node 24+ (uses native `node:sqlite` and TypeScript type stripping — zero `npm install` needed).
-
 ```bash
-uv pip install -e ".[dev]"
-babb list
+# List main suite tasks (BABB v2.2 Hell Mode is default)
+PYTHONPATH=. python3 -m babb.cli list
+
+# Verify Baseline = 0.0 and Reference Oracle = 100.0 end-to-end
+PYTHONPATH=. python3 -m babb.cli verify-suite --trials 3 --out-dir benchmarks/verify_v22
+
+# Run a model against BABB v2.2
+PYTHONPATH=. python3 -m babb.cli run \
+  --provider openrouter \
+  --model thinkingmachines/inkling-2-small \
+  --out results/inkling.json \
+  --html results/inkling.html
+
+# Compare saved JSON runs into a leaderboard + HTML scorecard
+PYTHONPATH=. python3 -m babb.cli report results/*.json --html results/leaderboard.html
+
+# Run harness unit tests
+PYTHONPATH=. python3 tests/test_babb.py
 ```
 
-### 2. Verify the suite itself (baseline vs. reference oracle)
-```bash
-babb verify-suite --trials 5 --out-dir results/verify
-```
-Baseline scores `0.0/100`; reference passes 100% of tasks and generates an interactive HTML scorecard at `results/verify/report.html`.
-
-### 3. Benchmark any AI model
-```bash
-# OpenAI
-export OPENAI_API_KEY=...
-babb run --provider openai --model gpt-5.4 --out results/gpt54.json --html results/gpt54.html
-
-# Anthropic
-export ANTHROPIC_API_KEY=...
-babb run --provider anthropic --model claude-opus-4-7 --out results/opus.json --html results/opus.html
-
-# Google Gemini
-export GEMINI_API_KEY=...
-babb run --provider gemini --model gemini-2.5-pro --out results/gemini.json --html results/gemini.html
-
-# OpenRouter / xAI / DeepSeek / local vLLM or Ollama
-babb run --provider openrouter --model anthropic/claude-sonnet-4 --out results/sonnet.json
-babb run --provider local --base-url http://localhost:8000/v1 --model qwen3-coder --out results/local.json
-```
-
-### 4. Compare models into a single leaderboard + radar chart
-```bash
-babb report results/gpt54.json results/opus.json results/gemini.json --html results/leaderboard.html
-```
-
-### 5. Running the GPU Kernel task via Google Colab CLI
-Install Google's official Colab CLI (`googlecolab/google-colab-cli`) and authenticate once:
+### Accessing the Archived v1 Suite (Saturated)
+BABB v1 (12 tasks, 5 non-frontier models scored 89.4–97.3/100) is preserved under `tasks/` and `benchmarks/`:
 
 ```bash
-uv tool install google-colab-cli
-colab auth
-babb run --provider anthropic --model claude-opus-4-7 --task perf-05-gpu-fused-kernel --gpu-backend colab
+PYTHONPATH=. python3 -m babb.cli list --suite v1
+PYTHONPATH=. python3 -m babb.cli verify-suite --suite v1
 ```
 
-Supported `--gpu-backend` modes:
-- `auto` (default): local CUDA GPU → `colab` CLI if installed → `cpu-check` numerical verification
-- `colab`: packages baseline + candidate + CUDA-event interleaved bench into one job and executes `colab run --gpu T4 ...`
-- `local`: runs directly on local NVIDIA CUDA GPU
-- `cpu-check`: runs CPU numerical equivalence check and marks GPU timing skipped
+| Model (Archived BABB v1) | Overall | Perf (55%) | Raw Perf GeoMean | Real-World (45%) | Pass Rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `thinkingmachines/inkling-2-small` | **97.3** | 98.5 | 40.7× | 96.0 | 90.9% (10/11) |
+| `anthropic/claude-haiku-5-5` | **94.1** | 89.3 | 30.7× | 100.0 | 100.0% (11/11) |
+| `tencent/hy4-flash` | **91.3** | 100.0 | 53.6× | 80.7 | 90.9% (10/11) |
+| `particle/particle-1` | **90.2** | 82.2 | 56.2× | 100.0 | 90.9% (10/11) |
+| `xiaomi/mimo-v2.6-flash` | **89.4** | 100.0 | 64.3× | 76.5 | 81.8% (9/11) |
 
-## Adding Pinned Open-Source Repository Tasks
-
-See [`tasks/oss-examples/README.md`](tasks/oss-examples/README.md) — `task.json` natively supports `"source": { "kind": "oss_git", "repo": "...", "commit": "..." }` so you can mix pinned OSS repositories with zero-contamination local tasks.
+See [MODEL_ROUTING.md](MODEL_ROUTING.md) for the empirical routing playbook combining BABB v1 and BABB v2.2 findings.

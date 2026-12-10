@@ -9,4 +9,9 @@ node_modules/
 target/
 *.out
 *.o
+*.so
+*.wal
+*.db
+*.sqlite*
+.capy-managed.json
 .DS_Store

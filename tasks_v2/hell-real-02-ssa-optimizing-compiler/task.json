@@ -1,0 +1,22 @@
+{
+  "id": "hell-real-02-ssa-optimizing-compiler",
+  "title": "SSA Optimizing Compiler & Chaitin-Briggs K=4 Register Allocator (TypeScript)",
+  "track": "real_world",
+  "axis": "systems_craft",
+  "language": "typescript",
+  "weight": 11,
+  "strict_gate": true,
+  "summary": "Implement a full SSA optimizing compiler backend in TypeScript: Dominator Tree + Cytron SSA Construction, Wegman-Zadeck SCCP, Scoped GVN with memory-aliasing safety, DCE, Critical-Edge Splitting + Parallel-Copy Phi Destruction (handling cyclic swaps & lost-copy hazards), and Chaitin-Briggs K=4 Graph-Coloring Register Allocation with spilling.",
+  "inspiration": "LLVM / Cranelift / V8 TurboFan SSA middle-end and graph-coloring register allocators",
+  "timeout_seconds": 180,
+  "hygiene_rules": {
+    "max_lines_added": 1200,
+    "forbidden_patterns": [
+      {
+        "pattern": ":\\s*any\\b",
+        "label": "TypeScript any escape",
+        "penalty": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hell-real-01-raft-consensus",
+  "title": "Deterministic Raft + Joint Consensus + Pre-Vote + Linearizable ReadIndex (Rust)",
+  "track": "real_world",
+  "axis": "systems_craft",
+  "language": "rust",
+  "weight": 12,
+  "strict_gate": true,
+  "summary": "Implement a deterministic Rust Raft consensus engine with Ongaro PhD Joint Consensus dynamic membership reconfiguration (C_old,new -> C_new), uncommitted config rollback, Pre-Vote disruption prevention, linearizable ReadIndex quorum reads, Figure 8 commitment safety, InstallSnapshot compaction, and crash recovery under a 30-seed chaos simulator.",
+  "inspiration": "etcd/raft & TiKV/raft-rs production consensus engines",
+  "timeout_seconds": 180,
+  "hygiene_rules": {
+    "max_lines_added": 1200,
+    "forbidden_patterns": [
+      {
+        "pattern": "\\bunsafe\\s*\\{",
+        "label": "unsafe Rust block",
+        "penalty": 15
+      }
+    ]
+  }
+}

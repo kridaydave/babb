@@ -1,0 +1,380 @@
+{
+  "run_id": "reference_20261210T001730Z",
+  "label": "reference",
+  "model": "reference",
+  "provider": "oracle",
+  "timestamp": "20261210T001730Z",
+  "machine": {
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.14.8"
+  },
+  "overall_score": 100.0,
+  "perf_track_score": 100.0,
+  "real_world_track_score": 100.0,
+  "axis_scores": {
+    "architecture": 100.0,
+    "fullstack_perf": 100.0,
+    "systems_craft": 100.0,
+    "systems_perf": 100.0
+  },
+  "pass_rate": 100.0,
+  "total_tokens": 0,
+  "total_cost_usd": 0,
+  "total_seconds": 137.51,
+  "results": [
+    {
+      "task_id": "hell-perf-01-succinct-pattern-engine",
+      "title": "Compressed Exact & Edit-Distance Pattern Search Engine (<= 15 MB RSS)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 15.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 417,
+        "lines_removed": 90
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1781.635,
+        "candidate_median_ms": 26.915,
+        "baseline_range_ms": [
+          1646.357,
+          2018.322
+        ],
+        "candidate_range_ms": [
+          16.885,
+          31.841
+        ],
+        "baseline_cv": 0.1037,
+        "candidate_cv": 0.3023,
+        "speedup": 66.194,
+        "baseline_rss_kb": 22864,
+        "candidate_rss_kb": 22864,
+        "rss_ratio": 1.0,
+        "effective_speedup": 66.194,
+        "paired_trials": 3,
+        "noisy": true,
+        "work_checksum": "1f24beb9f2d1326c",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          2018.322,
+          1781.635,
+          1646.357
+        ],
+        "raw_candidate_ms": [
+          26.915,
+          31.841,
+          16.885
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "Exact FM match (sha=1f24beb9f2d1326c); build=2.56s, rss=7424KB, 1781.6ms -> 26.9ms (66.19x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-02-dynamic-graph-router",
+      "title": "C++20 Dynamic Resource-Constrained Shortest Path (RCSP) & Topology-Mutating Router",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 351,
+        "lines_removed": 50
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1553.904,
+        "candidate_median_ms": 123.798,
+        "baseline_range_ms": [
+          1464.125,
+          1615.178
+        ],
+        "candidate_range_ms": [
+          119.247,
+          125.398
+        ],
+        "baseline_cv": 0.0492,
+        "candidate_cv": 0.026,
+        "speedup": 12.552,
+        "baseline_rss_kb": 24324,
+        "candidate_rss_kb": 24324,
+        "rss_ratio": 1.0,
+        "effective_speedup": 12.552,
+        "paired_trials": 3,
+        "noisy": false,
+        "work_checksum": "9b435c59b716c6ce",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1615.178,
+          1553.904,
+          1464.125
+        ],
+        "raw_candidate_ms": [
+          119.247,
+          125.398,
+          123.798
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "Exact RCSP match (sha=9b435c59b716c6ce); 1553.9ms -> 123.8ms (12.55x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-03-mvcc-wal-store",
+      "title": "Rust Crash-Safe Concurrent MVCC + True Cahill SSI + Group-Commit WAL Store",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 410,
+        "lines_removed": 226
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 1288.635,
+        "candidate_median_ms": 108.152,
+        "baseline_range_ms": [
+          951.995,
+          8446.058
+        ],
+        "candidate_range_ms": [
+          98.107,
+          134.426
+        ],
+        "baseline_cv": 1.1883,
+        "candidate_cv": 0.1651,
+        "speedup": 11.915,
+        "baseline_rss_kb": 22968,
+        "candidate_rss_kb": 22968,
+        "rss_ratio": 1.0,
+        "effective_speedup": 11.915,
+        "paired_trials": 3,
+        "noisy": true,
+        "work_checksum": "1f4ee82df2417fc5",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          1288.635,
+          951.995,
+          8446.058
+        ],
+        "raw_candidate_ms": [
+          108.152,
+          98.107,
+          134.426
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "7/7 ACID+Cahill-SSI+Crash+GC tests PASS; 1288.6ms -> 108.2ms (11.91x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-04-sqlite-ledger-engine",
+      "title": "TypeScript + SQLite Multi-Connection Cryptographic Double-Entry Ledger",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 100.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 356,
+        "lines_removed": 125
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 6942.921,
+        "candidate_median_ms": 465.063,
+        "baseline_range_ms": [
+          6634.44,
+          7333.062
+        ],
+        "candidate_range_ms": [
+          454.02,
+          477.323
+        ],
+        "baseline_cv": 0.0502,
+        "candidate_cv": 0.025,
+        "speedup": 14.929,
+        "baseline_rss_kb": 100412,
+        "candidate_rss_kb": 111680,
+        "rss_ratio": 0.899,
+        "effective_speedup": 14.929,
+        "paired_trials": 3,
+        "noisy": false,
+        "work_checksum": "f493d0d30f8885cb",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          7333.062,
+          6942.921,
+          6634.44
+        ],
+        "raw_candidate_ms": [
+          477.323,
+          465.063,
+          454.02
+        ],
+        "extra": {}
+      },
+      "agent": null,
+      "eval_output": "11/11 ledger tests + fresh Python SQLite SHA-256 audit PASS; 6942.9ms -> 465.1ms (14.93x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-01-raft-consensus",
+      "title": "Deterministic Raft + Joint Consensus + Pre-Vote + Linearizable ReadIndex (Rust)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 766,
+        "lines_removed": 19
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "All 7/7 Raft v2.2 tests PASS (PreVote + Joint Consensus + Config Rollback + ReadIndex + Figure 8 + 30-seed chaos)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-02-ssa-optimizing-compiler",
+      "title": "SSA Optimizing Compiler & Chaitin-Briggs K=4 Register Allocator (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 1085,
+        "lines_removed": 5
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "All 20/20 SSA + SCCP + GVN + DCE + Phi-Swap + K=4 Graph-Coloring RegAlloc tests PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-03-compiler-typechecker",
+      "title": "Sound Rank-2 + Row-Polymorphic + GADT + Existential + Maranget Typechecker (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 1018,
+        "lines_removed": 3
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "All 59/59 Rank-2 + Row-Polymorphic + GADT + Existential + Maranget tests PASS",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-04-smt-dpllt-solver",
+      "title": "DPLL(T) SMT Solver for QF_UFIDL (CDCL + EUF + Integer Difference Logic + Unsat Cores)",
+      "track": "real_world",
+      "axis": "architecture",
+      "language": "python",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 805,
+        "lines_removed": 3
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": null,
+      "eval_output": "PASS: all 29/29 QF_UFIDL DPLL(T) tests + model & UNSAT-core verification passed in 0.16s",
+      "error": null,
+      "details": {}
+    }
+  ]
+}

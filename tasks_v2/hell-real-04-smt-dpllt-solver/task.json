@@ -1,0 +1,15 @@
+{
+  "id": "hell-real-04-smt-dpllt-solver",
+  "title": "DPLL(T) SMT Solver for QF_UFIDL (CDCL + EUF + Integer Difference Logic + Unsat Cores)",
+  "track": "real_world",
+  "axis": "architecture",
+  "language": "python",
+  "weight": 11,
+  "strict_gate": true,
+  "summary": "Build a pure-Python stdlib-only DPLL(T) SMT solver for Quantifier-Free Uninterpreted Functions and Integer Difference Logic (QF_UFIDL) with CDCL 1-UIP learning, model generation, Nelson-Oppen / Delayed Theory Combination over integers, and assumption-based UNSAT core extraction.",
+  "inspiration": "Z3 / CVC5 / Alive2 DPLL(T) verification engines",
+  "timeout_seconds": 180,
+  "hygiene_rules": {
+    "max_lines_added": 1200
+  }
+}

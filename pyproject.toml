@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "babb"
-version = "0.1.0"
-description = "Build A Better Benchmark — Real-world AI coding & high-level performance benchmark for models"
+version = "2.2.0"
+description = "BABB v2.2 (Hell Mode) — Real-world AI coding & high-level performance benchmark for models"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

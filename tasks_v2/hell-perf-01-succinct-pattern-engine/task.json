@@ -1,0 +1,24 @@
+{
+  "id": "hell-perf-01-succinct-pattern-engine",
+  "title": "Compressed Exact & Edit-Distance Pattern Search Engine (<= 15 MB RSS)",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "rust",
+  "weight": 15,
+  "strict_gate": true,
+  "summary": "Build and optimize a 2-phase Rust DNA pattern search engine (exact, Hamming <= 2, Levenshtein edit distance <= 2) on a 6 MB corpus under a strict 15 MB query Peak RSS cap.",
+  "inspiration": "Production succinct genomic aligners and compressed full-text indexers (BWA / FM-Index)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 55.0,
+    "min_valid_speedup": 25.0,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15,
+    "score_curve": "hell"
+  },
+  "hygiene_rules": {
+    "max_lines_added": 600
+  }
+}

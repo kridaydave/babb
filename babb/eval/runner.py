@@ -144,7 +144,10 @@ def evaluate_candidate(
             else:
                 final_score = round(max(0.0, min(100.0, (perf_score or 0.0) - hygiene.penalty)), 2)
         else:
-            final_score = round(max(0.0, min(100.0, correctness_score - hygiene.penalty)), 2)
+            if task.strict_gate and not correctness_passed:
+                final_score = 0.0
+            else:
+                final_score = round(max(0.0, min(100.0, correctness_score - hygiene.penalty)), 2)
 
         return TaskResult(
             task_id=task.id,

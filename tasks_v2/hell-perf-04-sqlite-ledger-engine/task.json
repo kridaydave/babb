@@ -1,0 +1,31 @@
+{
+  "id": "hell-perf-04-sqlite-ledger-engine",
+  "title": "TypeScript + SQLite Multi-Connection Cryptographic Double-Entry Ledger",
+  "track": "perf",
+  "axis": "fullstack_perf",
+  "language": "typescript",
+  "weight": 12,
+  "strict_gate": true,
+  "summary": "Optimize a multi-connection-safe Node/TypeScript SQLite double-entry financial ledger with exact BigInt arithmetic, SHA-256 audit hash chains, atomic batch transfers, point-in-time balances, sliding-window debit velocity, and windowed top-K counterparty flow queries \u2014 verified across concurrent Ledger instances and a fresh Python sqlite3 auditor.",
+  "inspiration": "TigerBeetle / Stripe Ledger / SQLite multi-connection WAL financial engines",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 14.0,
+    "min_valid_speedup": 11.5,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15,
+    "score_curve": "hell"
+  },
+  "hygiene_rules": {
+    "max_lines_added": 700,
+    "forbidden_patterns": [
+      {
+        "pattern": ":\\s*any\\b",
+        "label": "TypeScript any escape",
+        "penalty": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "hell-perf-03-mvcc-wal-store",
+  "title": "Rust Crash-Safe Concurrent MVCC + True Cahill SSI + Group-Commit WAL Store",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "rust",
+  "weight": 14,
+  "strict_gate": true,
+  "summary": "Optimize a single-mutex MVCC+WAL Rust key-value engine to high multi-core throughput while preserving Snapshot Isolation, True Cahill SSI (dangerous-structure rw-antidependency detection with zero false aborts on non-cyclic single rw-edges and full detection of the 3-tx Fekete read-only anomaly & range-phantom write skew), snapshot-pinned GC compaction, and CRC32C torn-frame crash recovery.",
+  "inspiration": "PostgreSQL SSI / CockroachDB / TiKV / RocksDB MVCC storage engines",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 8.0,
+    "min_valid_speedup": 6.5,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.18,
+    "score_curve": "hell"
+  },
+  "hygiene_rules": {
+    "max_lines_added": 800,
+    "forbidden_patterns": [
+      {
+        "pattern": "\\bunsafe\\s*\\{",
+        "label": "unsafe Rust block",
+        "penalty": 15
+      }
+    ]
+  }
+}

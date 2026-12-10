@@ -15,7 +15,7 @@ from babb.agent.loop import run_model_on_task
 from babb.agent.providers import ModelProvider
 from babb.eval.runner import evaluate_candidate
 from babb.eval.scoring import aggregate_scores
-from babb.registry import discover_tasks, materialize_workspace
+from babb.registry import default_tasks_dir, discover_tasks, materialize_workspace
 from babb.report.html import render_html_report
 from babb.report.terminal import format_leaderboard, format_run_table
 from babb.schema import AgentTrace, BenchmarkRun, GpuBackend, HygieneReport, PerfMeasurement, TaskResult, TaskSpec
@@ -124,7 +124,7 @@ def _load_run_json(path: Path) -> BenchmarkRun:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
-    tasks = _select_tasks(discover_tasks(), None, args.track)
+    tasks = _select_tasks(discover_tasks(default_tasks_dir(args.suite)), None, args.track)
     hdr = f"{'ID':<27} {'Track':<10} {'Axis':<20} {'Lang':<11} {'Wt':>4}  Title"
     print(hdr)
     print("-" * (len(hdr) + 30))
@@ -137,7 +137,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     import time
 
-    tasks = _select_tasks(discover_tasks(), args.task, args.track)
+    tasks = _select_tasks(discover_tasks(default_tasks_dir(args.suite)), args.task, args.track)
     provider = ModelProvider(
         provider=args.provider,
         model=args.model,
@@ -188,7 +188,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_verify_suite(args: argparse.Namespace) -> int:
     import time
 
-    tasks = _select_tasks(discover_tasks(), args.task, args.track)
+    tasks = _select_tasks(discover_tasks(default_tasks_dir(args.suite)), args.task, args.track)
     gpu_backend: GpuBackend = args.gpu_backend
 
     def _run_mode(mode: str) -> BenchmarkRun:
@@ -263,10 +263,12 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_list = sub.add_parser("list", help="List benchmark tasks and weights")
+    p_list.add_argument("--suite", choices=["v2", "v1"], default="v2", help="v2 (default, BABB v2.2 Hell Mode) or v1 (legacy saturated archive)")
     p_list.add_argument("--track", choices=["all", "perf", "real_world"], default="all")
     p_list.set_defaults(func=cmd_list)
 
     p_run = sub.add_parser("run", help="Benchmark an AI model across tasks")
+    p_run.add_argument("--suite", choices=["v2", "v1"], default="v2", help="v2 (default, BABB v2.2 Hell Mode) or v1 (legacy saturated archive)")
     p_run.add_argument("--provider", required=True, choices=["openai", "anthropic", "gemini", "openrouter", "xai", "deepseek", "local"])
     p_run.add_argument("--model", required=True, help="Model identifier, e.g. gpt-5.5, claude-opus-4-7, gemini-2.5-pro")
     p_run.add_argument("--label", help="Display label for reports")
@@ -283,6 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.set_defaults(func=cmd_run)
 
     p_ver = sub.add_parser("verify-suite", help="Verify baseline vs reference solutions end-to-end")
+    p_ver.add_argument("--suite", choices=["v2", "v1"], default="v2", help="v2 (default, BABB v2.2 Hell Mode) or v1 (legacy saturated archive)")
     p_ver.add_argument("--mode", choices=["both", "baseline", "reference"], default="both")
     p_ver.add_argument("--track", choices=["all", "perf", "real_world"], default="all")
     p_ver.add_argument("--task", action="append")

@@ -35,6 +35,7 @@ class PerfSpec:
     max_cv_warn: float = 0.12
     requires_gpu: bool = False
     colab_gpu: str = "T4"
+    score_curve: Literal["log", "hell"] = "log"
 
 
 @dataclass
@@ -51,6 +52,7 @@ class TaskSpec:
     source: TaskSource = field(default_factory=TaskSource)
     perf: PerfSpec | None = None
     hygiene_rules: dict[str, Any] = field(default_factory=dict)
+    strict_gate: bool = False
     task_dir: Path = field(default_factory=lambda: Path("."))
 
     @property

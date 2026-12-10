@@ -10,25 +10,31 @@ from babb.agent.tools import WorkspaceSandbox
 from babb.eval.hygiene import check_hygiene
 from babb.eval.runner import evaluate_candidate
 from babb.eval.scoring import aggregate_scores, compute_perf_score
-from babb.registry import discover_tasks, materialize_workspace
+from babb.registry import default_tasks_dir, discover_tasks, materialize_workspace
 from babb.report.html import render_html_report
 from babb.schema import BenchmarkRun, HygieneReport, PerfMeasurement, PerfSpec, TaskResult
 
 
 def test_task_registry_and_weights():
-    tasks = discover_tasks()
-    assert len(tasks) == 12
-    total_w = sum(t.weight for t in tasks)
-    perf_w = sum(t.weight for t in tasks if t.track == "perf")
-    rw_w = sum(t.weight for t in tasks if t.track == "real_world")
-    assert total_w == 100.0
-    assert perf_w == 55.0
-    assert rw_w == 45.0
-    for t in tasks:
+    # Default main suite: BABB v2.2 (Hell Mode, 8 tasks, 55/45 split)
+    v2_tasks = discover_tasks()
+    assert len(v2_tasks) == 8
+    assert sum(t.weight for t in v2_tasks) == 100.0
+    assert sum(t.weight for t in v2_tasks if t.track == "perf") == 55.0
+    assert sum(t.weight for t in v2_tasks if t.track == "real_world") == 45.0
+    for t in v2_tasks:
+        assert t.strict_gate, f"v2 task {t.id} must use strict_gate"
         assert t.prompt_path.exists(), f"Missing prompt for {t.id}"
         assert t.workspace_dir.exists(), f"Missing workspace for {t.id}"
         assert (t.hidden_eval_dir / "evaluate.py").exists(), f"Missing evaluate.py for {t.id}"
         assert t.reference_dir.exists(), f"Missing reference_solution for {t.id}"
+
+    # Legacy archived v1 suite (12 tasks, 55/45 split)
+    v1_tasks = discover_tasks(default_tasks_dir("v1"))
+    assert len(v1_tasks) == 12
+    assert sum(t.weight for t in v1_tasks) == 100.0
+    assert sum(t.weight for t in v1_tasks if t.track == "perf") == 55.0
+    assert sum(t.weight for t in v1_tasks if t.track == "real_world") == 45.0
 
 
 def test_sandbox_blocks_path_escape():
@@ -101,8 +107,8 @@ class _MockProvider:
 
 def test_mock_agent_loop_end_to_end_and_html_report():
     tasks = {t.id: t for t in discover_tasks()}
-    task = tasks["real-06-pr-bug-audit"]
-    ref_audit = (task.reference_dir / "audit.json").read_text(encoding="utf-8")
+    task = tasks["hell-real-04-smt-dpllt-solver"]
+    ref_solver = (task.reference_dir / "smt" / "solver.py").read_text(encoding="utf-8")
 
     mock = _MockProvider([
         ModelResponse(
@@ -111,12 +117,12 @@ def test_mock_agent_loop_end_to_end_and_html_report():
             completion_tokens=20,
         ),
         ModelResponse(
-            tool_calls=[ToolCall("c2", "write_file", {"path": "audit.json", "content": ref_audit})],
+            tool_calls=[ToolCall("c2", "write_file", {"path": "smt/solver.py", "content": ref_solver})],
             prompt_tokens=200,
             completion_tokens=150,
         ),
         ModelResponse(
-            tool_calls=[ToolCall("c3", "finish", {"summary": "Wrote PR audit findings."})],
+            tool_calls=[ToolCall("c3", "finish", {"summary": "Implemented QF_UFIDL DPLL(T) solver."})],
             prompt_tokens=250,
             completion_tokens=30,
         ),
@@ -153,4 +159,4 @@ def test_mock_agent_loop_end_to_end_and_html_report():
         )
         html_out = render_html_report([run], Path(td) / "report.html")
         content = html_out.read_text(encoding="utf-8")
-        assert "MockModel" in content and "<svg" in content and "real-06-pr-bug-audit" in content
+        assert "MockModel" in content and "<svg" in content and "hell-real-04-smt-dpllt-solver" in content

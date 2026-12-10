@@ -15,6 +15,11 @@ def compute_perf_score(perf: PerfMeasurement, spec: PerfSpec) -> float:
     if eff < spec.min_valid_speedup:
         return 0.0
     ref = max(spec.reference_speedup, spec.min_valid_speedup + 0.1)
+    if spec.score_curve == "hell":
+        floor = max(spec.min_valid_speedup, 1.01)
+        frac = (math.log(eff) - math.log(floor)) / (math.log(ref) - math.log(floor))
+        clamped = max(0.0, min(1.0, frac))
+        return round((clamped ** 1.6) * 100.0, 2)
     raw = math.log(eff) / math.log(ref)
     return round(max(0.0, min(100.0, raw * 100.0)), 2)
 

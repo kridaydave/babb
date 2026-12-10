@@ -1,0 +1,24 @@
+{
+  "id": "hell-perf-02-dynamic-graph-router",
+  "title": "C++20 Dynamic Resource-Constrained Shortest Path (RCSP) & Topology-Mutating Router",
+  "track": "perf",
+  "axis": "systems_perf",
+  "language": "cpp",
+  "weight": 14,
+  "strict_gate": true,
+  "summary": "Optimize an already-O3 C++20 directed router serving exact Resource-Constrained Shortest Paths (min time subject to toll <= budget), dynamic weight updates, and dynamic edge enable/disable topology mutations.",
+  "inspiration": "Production freight/network RCSP engines (Constrained Shortest Path / Pulse / Bi-Objective A*)",
+  "timeout_seconds": 300,
+  "perf": {
+    "reference_speedup": 9.5,
+    "min_valid_speedup": 7,
+    "primary_metric": "wall_ms",
+    "warmup_runs": 1,
+    "paired_trials": 5,
+    "max_cv_warn": 0.15,
+    "score_curve": "hell"
+  },
+  "hygiene_rules": {
+    "max_lines_added": 700
+  }
+}

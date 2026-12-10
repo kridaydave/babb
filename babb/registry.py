@@ -8,8 +8,11 @@ from pathlib import Path
 from babb.schema import PerfSpec, TaskSource, TaskSpec
 
 
-def default_tasks_dir() -> Path:
-    return Path(__file__).resolve().parent.parent / "tasks"
+def default_tasks_dir(suite: str = "v2") -> Path:
+    base = Path(__file__).resolve().parent.parent
+    if suite == "v1":
+        return base / "tasks"
+    return base / "tasks_v2"
 
 
 def load_task(task_dir: Path) -> TaskSpec:
@@ -37,6 +40,7 @@ def load_task(task_dir: Path) -> TaskSpec:
         source=source,
         perf=perf,
         hygiene_rules=raw.get("hygiene_rules", {}),
+        strict_gate=bool(raw.get("strict_gate", False)),
         task_dir=task_dir,
     )
 
