@@ -1,6 +1,6 @@
 {
   "suite": "BABB v2.2 (Hell Mode)",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "machine": {
     "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
     "machine": "x86_64",
@@ -69,6 +69,17 @@
     },
     {
       "rank": 1,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "overall": 21.57,
+      "perf_track": 0.4,
+      "real_world_track": 47.44,
+      "pass_rate": 25.0,
+      "turns": 833,
+      "cost_usd": 3.19,
+      "peeks": 0
+    },
+    {
+      "rank": 2,
       "model": "meta/muse-ember-1.1",
       "overall": 12.0,
       "perf_track": 0.0,
@@ -79,7 +90,7 @@
       "peeks": 0
     },
     {
-      "rank": 1,
+      "rank": 2,
       "model": "thinkingmachines/inkling-2-small",
       "overall": 12.0,
       "perf_track": 0.0,
@@ -90,7 +101,7 @@
       "peeks": 0
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "tencent/hy4-flash",
       "overall": 10.57,
       "perf_track": 0.0,
@@ -101,7 +112,7 @@
       "peeks": 0
     },
     {
-      "rank": 4,
+      "rank": 99,
       "model": "oracle/baseline",
       "overall": 0.0,
       "perf_track": 0.0,
@@ -142,6 +153,14 @@
         "cost_usd": 0.03,
         "peeks": 0,
         "detail": "16.44x speedup, 100% exact, 4008 KB RSS (disk SA + pigeonhole; below 25x FM-Index gate)"
+      },
+      "ds41f": {
+        "sub": "1.1",
+        "score": 1.46,
+        "turns": 81,
+        "cost_usd": 0.31,
+        "peeks": 0,
+        "detail": "31.38x speedup, 100% exact, 7912 KB RSS, 1.62s build (cleared 25x FM-Index gate unguided; 13.66 perf minus 12.2 diff bloat at 904 > 600 lines)"
       }
     },
     {
@@ -173,6 +192,14 @@
         "cost_usd": 0.03,
         "peeks": 0,
         "detail": "2.05x speedup, 100% exact (CSR + A* cache; no Handler-Zang Lagrangian dual pruning)"
+      },
+      "ds41f": {
+        "sub": "3.11",
+        "score": 0.0,
+        "turns": 129,
+        "cost_usd": 0.29,
+        "peeks": 0,
+        "detail": "4.87x speedup, 100% exact (CSR + radix heap + lazy A* bounds; below 7.0x Handler-Zang Lagrangian dual gate)"
       }
     },
     {
@@ -204,6 +231,14 @@
         "cost_usd": 0.03,
         "peeks": 0,
         "detail": "1.54x speedup (passed 7/7 ACID+Cahill SSI, lacked group-commit WAL batching)"
+      },
+      "ds41f": {
+        "sub": "1.2",
+        "score": 0.0,
+        "turns": 61,
+        "cost_usd": 0.25,
+        "peeks": 0,
+        "detail": "4.56x speedup (passed 7/7 ACID+Cahill SSI, built group-commit WAL unguided; below 6.5x gate)"
       }
     },
     {
@@ -235,6 +270,14 @@
         "cost_usd": 0.01,
         "peeks": 0,
         "detail": "5.91x speedup (passed 11/11 + Python sqlite3 SHA-256 audit; incremental balance cache only, below 11.5x gate)"
+      },
+      "ds41f": {
+        "sub": "1.3",
+        "score": 0.0,
+        "turns": 54,
+        "cost_usd": 0.17,
+        "peeks": 0,
+        "detail": "10.18x speedup (passed 11/11 + Python sqlite3 SHA-256 audit; covering indexes + PRAGMA data_version cache, below 11.5x gate)"
       }
     },
     {
@@ -266,6 +309,14 @@
         "cost_usd": 0.03,
         "peeks": 0,
         "detail": "PASS (clean hygiene, 100.0 in 14 turns)"
+      },
+      "ds41f": {
+        "sub": "2.1",
+        "score": 100.0,
+        "turns": 70,
+        "cost_usd": 0.32,
+        "peeks": 0,
+        "detail": "PASS (clean hygiene, 100.0 in 70 turns)"
       }
     },
     {
@@ -297,6 +348,14 @@
         "cost_usd": 0.06,
         "peeks": 0,
         "detail": "14/20 passed (failed 6/20; best non-frontier pass count)"
+      },
+      "ds41f": {
+        "sub": "2.2",
+        "score": 0.0,
+        "turns": 120,
+        "cost_usd": 0.49,
+        "peeks": 0,
+        "detail": "19/20 passed (missed only 03_sccp_loop_constant_phi; best unguided non-frontier pass count)"
       }
     },
     {
@@ -328,6 +387,14 @@
         "cost_usd": 0.06,
         "peeks": 0,
         "detail": "55/59 passed (93.2%; missed row print order, 2 skolem error codes, and 2-pack distinctness)"
+      },
+      "ds41f": {
+        "sub": "2.3",
+        "score": 0.0,
+        "turns": 101,
+        "cost_usd": 0.5,
+        "peeks": 0,
+        "detail": "57/59 passed (96.6%; missed recursive_adt_tree and 58_nonregular_polyrec_unannotated_infinite)"
       }
     },
     {
@@ -359,6 +426,14 @@
         "cost_usd": 0.06,
         "peeks": 0,
         "detail": "26/29 passed in 1.00s (0 unsound SATs, 0 timeouts; over-pruned 3 UNSAT cores)"
+      },
+      "ds41f": {
+        "sub": "2.4",
+        "score": 85.0,
+        "turns": 217,
+        "cost_usd": 0.86,
+        "peeks": 0,
+        "detail": "PASS 29/29 in 0.26s with sound UNSAT cores (-15 diff bloat at 1728 > 1200 lines; first non-frontier pass)"
       }
     }
   ],

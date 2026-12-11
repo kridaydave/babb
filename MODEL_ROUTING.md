@@ -1,13 +1,14 @@
 # Non-Frontier Model Routing Guide (BABB v1 Empirical)
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 Evidence base: BABB v1 (11 CPU-graded tasks across Rust, Go, C++20, TypeScript/SQLite, and multi-lang code review; 5-trial interleaved A/B perf evaluation; `perf-05` GPU skipped). Frontier models excluded by design.
 
 ## Quick Decision Table (Pick by Task Shape)
 
 | Task shape | First pick (`model_id`) | Backup pick | Why |
 | --- | --- | --- | --- |
-| **Default guided swarm worker** (parent supplies architecture / specs and steers on edge cases) | `meta/muse-ember-1.1` | `anthropic/claude-haiku-5-5` | **#1 on BABB-Swarm (93.0, 8/9, $0.32)**; only small model to pass all 3 hard guided systems tasks (93.4 avg: FM-Index 52.2x, MVCC+SSI WAL 6.04x, 20/20 SSA compiler) at 7.67M total tokens |
+| **Default guided swarm worker** (parent supplies architecture / specs and steers on edge cases) | `meta/muse-ember-1.1` | `deepseek/deepseek-v4.1-flash-1017` | **#1 on BABB-Swarm (93.0, 8/9, $0.32)** at 5x lower cost and 3.3x lower p90 latency than DeepSeek; clears all 3 hard guided systems tasks (93.4 avg: FM-Index 52.2x, MVCC+SSI WAL 6.04x, 20/20 SSA) at 7.67M tokens |
+| **Hard unguided systems / open-weight / 100%-pass guided swarm worker** | `deepseek/deepseek-v4.1-flash-1017` | `meta/muse-ember-1.1` | **#1 non-frontier on BABB v2.2 (21.57; 29/29 SMT, 31.4x FM-Index unguided, 19/20 SSA, 57/59 GADT)** and **only 100%-pass (9/9, 90.5) BABB-Swarm model** (3/3 guided exec on Round 1: FM-Index 66.4x, MVCC+SSI 9.44x, 20/20 SSA); budget 5x-10x Ember spend and 2x-4.5x turns |
 | Default solo daily coding, feature shipping, multi-file refactors | `thinkingmachines/inkling-2-small` | `anthropic/claude-haiku-5-5` | Fastest solo BABB v1 wall clock (~7.5 turns/task, 2.6M tokens for 11 tasks), 97.3/100 overall, zero stalls, zero hygiene flags |
 | Highest reliability at lowest cost, concurrency/heisenbug fixes, strict spec/protocol work, code review/audits | `anthropic/claude-haiku-5-5` | `thinkingmachines/inkling-2-small` | Only model with **100% pass rate (11/11)**, cheapest paid model (**$0.16** across 11 tasks), zero deadlocks |
 | Bare-metal Rust or C++20 micro-optimization, zero-cost parallel optimization swarms | `particle/particle-1` | `tencent/hy4-flash` | **$0.00** token cost; #1 raw speedups on Rust query engine (**144.2x**), C++20 log parser (**41.7x**), Rust DAG time+RSS (**43.2x** joint / 108x wall); 100.0 Real-World track |
@@ -64,6 +65,7 @@ Empirical stress-testing on **BABB v2.2 Hell Mode** (8 frontier-grade tasks acro
 
 | Model | BABB v1 (Solo Daily) | BABB v2.2 (Solo Hell) | BABB-Swarm (Guided, small VM) | v2.2 Cost | Swarm Cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| `deepseek/deepseek-v4.1-flash-1017` | — | **21.57** (2/8 >=50; 3/8 gates, 833t) | **90.5** (**9/9**, 444t) | $3.19 | $1.61 |
 | `meta/muse-ember-1.1` | — | **12.00** (1/8, 186t) | **93.0** (8/9, 230t) | **$0.31** | **$0.32** |
 | `anthropic/claude-haiku-5-5` | **94.1** | — | **81.3** (7/9, 181t) | — | $1.11 |
 | `tencent/hy4-flash` | **91.3** | **10.57** (1/8, 466t) | **73.6** (7/9, 509t) | **$0.31** | **$0.29** |
@@ -86,11 +88,11 @@ Do **not** waste turns or budget delegating these classes of work to `inkling-2-
 
 Running **`meta/muse-ember-1.1`** on both unguided **BABB v2.2** and guided **BABB-Swarm** across the exact same three hard systems problems isolates where small models need a stronger parent vs where they can execute autonomously:
 
-| Problem | Ember Unguided (BABB v2.2) | Ember Guided + <=1 Steer (BABB-Swarm) |
-| --- | --- | --- |
-| Succinct Pattern Engine (6 MB DNA, <=15 MB RSS) | **0.0** — 16.44x (disk SA + pigeonhole, 4.0 MB RSS, 27t) | **100.0** — **52.22x**, 7.2 MB RSS (FM-Index + BWT, 16t) |
-| Concurrent MVCC + Cahill SSI + Group-Commit WAL | **0.0** — 1.54x (7/7 ACID+SSI, no group-commit, 21t) | **88.5** — **6.04x**, 73 `fdatasync`s (group-commit WAL, 38t) |
-| SSA Optimizing Compiler + K=4 Chaitin-Briggs | **0.0** — 14/20 (28t) | **90.8** — **20/20** on Round 1 (0 steers, 22t) |
+| Problem | Ember Unguided (v2.2) | Ember Guided (Swarm) | DeepSeek V4.1 Flash Unguided (v2.2) | DeepSeek V4.1 Flash Guided (Swarm) |
+| --- | --- | --- | --- | --- |
+| Succinct Pattern Engine (6 MB DNA, <=15 MB RSS) | **0.0** (16.44x, 4.0 MB, 27t) | **100.0** (**52.22x**, 7.2 MB, R1, 16t) | **1.46** (**31.38x**, 7.9 MB, 81t) | **90.0** (**66.37x**, 7.8 MB, R1, 48t) |
+| Concurrent MVCC + Cahill SSI + Group-Commit WAL | **0.0** (1.54x, 7/7 ACID, 21t) | **88.5** (**6.04x**, 73 fsync, R2, 38t) | **0.0** (4.56x, group-commit, 61t) | **90.0** (**9.44x**, 57 fsync, R1, 77t) |
+| SSA Optimizing Compiler + K=4 Chaitin-Briggs | **0.0** (14/20, 28t) | **90.8** (**20/20**, R1, 22t) | **0.0** (19/20, 120t) | **75.0** (**20/20**, R1, 89t, -15 bloat) |
 
 ### Operational Playbook for `meta/muse-ember-1.1` Subagents
 - **Use a frontier parent to choose the architecture, then delegate implementation to Ember:** Unguided, Ember picks clean conventional designs and stops at 12.0 on BABB v2.2 (though still out-executing Inkling and Hy4 on every sub-metric: 4/4 perf correctness, 55/59 GADT typechecker, 26/29 SMT in 1.00s with 0 unsound SATs, 14-turn Raft 100.0 at $0.31 total). Once given a 1-page architectural spec and pushback on edge cases, it hits **93.0** (effectively ~95.5 excluding one `.pytest_cache` artifact) at **$0.32** for the entire 9-task swarm suite.
@@ -98,3 +100,10 @@ Running **`meta/muse-ember-1.1`** on both unguided **BABB v2.2** and guided **BA
   1. Specify the exact algorithmic structure, invariants, and perf mechanism upfront.
   2. Point test caches outside the repo (`PYTHONDONTWRITEBYTECODE=1`, `pytest -o cache_dir=/tmp/pytest_cache`) so fence checks stay clean.
   3. Watch for occasional silent idle exits after code is written (check workspace or send one nudge if a worker goes idle without a closing summary).
+
+### Operational Playbook for `deepseek/deepseek-v4.1-flash-1017` Subagents
+- **Use when you need open weights, zero-steer reliability on hard systems/compiler/SMT tasks, or unguided algorithmic depth:** Only non-frontier model to pass `hell-real-04` (29/29 in 0.26s), clear `hell-perf-01` unguided (31.38x, 7.9 MB RSS), and score 9/9 (100%) on BABB-Swarm (3/3 guided exec on Round 1, 6/6 escalation gauntlet).
+- **Guardrails to include in parent prompts:**
+  1. Set explicit line and turn budgets: DeepSeek writes exhaustive fuzzers and large implementations (1,700+ lines, 5x-17x Ember's tokens), which triggered -15 diff-bloat penalties on `swarm-02`, `swarm-04`, `hell-real-03`, and `hell-real-04` and dropped Swarm Turn Efficiency to 48.1.
+  2. Cap summary length explicitly on scout/triage tasks (its `swarm-07` summary hit 798 vs 650 tokens).
+  3. Default to `meta/muse-ember-1.1` for routine guided fan-out where 5x lower cost ($0.32 vs $1.61) and 3.3x faster p90 latency (344s vs 1,143s) beat DeepSeek's extra unguided margin.
