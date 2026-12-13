@@ -14,10 +14,13 @@ All runs verified on 4-core x86_64 Linux with paired interleaved A/B timing, str
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `oracle/reference` | **100.0** | 100.0 | 100.0 | 100.0% (8/8) | - | - |
 | `deepseek/deepseek-v4.1-flash-1017` | **21.57** | **0.4** | **47.4** | **25.0%** (2/8; 3/8 gates) | 833 | $3.19 |
+| `zai/glm-5.3-flash` | **16.19** | 9.4 | 24.4 | 12.5% (1/8) | 1,419 | $9.56 |
 | `meta/muse-ember-1.1` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | **186** | **$0.31** |
 | `thinkingmachines/inkling-2-small` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | 662 | $6.03 |
 | `tencent/hy4-flash` | **10.57** | 0.0 | 23.5 | 12.5% (1/8) | 466 | $0.31 |
 | `oracle/baseline` | **0.0** | 0.0 | 0.0 | 0.0% (0/8) | - | - |
+
+GLM 5.3 Flash (added 2026-12-13) is the second cheap model to clear a Hell Mode task, passing `hell-real-04` 29/29. It also passes the MVCC+SSI WAL and SQLite ledger perf gates after three passes, but pays for it with 281M tokens and $9.56 across the suite.
 
 Full per-task failure diagnostics and HTML scorecards live in [benchmarks/babb_v22_hell_redteam_leaderboard.md](benchmarks/babb_v22_hell_redteam_leaderboard.md) and [MODEL_ROUTING.md](MODEL_ROUTING.md).
 

@@ -66,10 +66,14 @@ Empirical stress-testing on **BABB v2.2 Hell Mode** (8 frontier-grade tasks acro
 | Model | BABB v1 (Solo Daily) | BABB v2.2 (Solo Hell) | BABB-Swarm (Guided, small VM) | v2.2 Cost | Swarm Cost |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `deepseek/deepseek-v4.1-flash-1017` | — | **21.57** (2/8 >=50; 3/8 gates, 833t) | **90.5** (**9/9**, 444t) | $3.19 | $1.61 |
+| `zai/glm-5.3-flash` | — | **16.19** (1/8, 1419t) | — | $9.56 | — |
 | `meta/muse-ember-1.1` | — | **12.00** (1/8, 186t) | **93.0** (8/9, 230t) | **$0.31** | **$0.32** |
 | `anthropic/claude-haiku-5-5` | **94.1** | — | **81.3** (7/9, 181t) | — | $1.11 |
 | `tencent/hy4-flash` | **91.3** | **10.57** (1/8, 466t) | **73.6** (7/9, 509t) | **$0.31** | **$0.29** |
 | `thinkingmachines/inkling-2-small` | **97.3** | **12.00** (1/8, 662t) | **67.6** (5/9, 366t) | $6.03 | $2.03 |
+
+### GLM 5.3 Flash on Hell Mode (added 2026-12-13)
+`zai/glm-5.3-flash` scores **16.19** and is the second cheap model after DeepSeek to pass a Hell Mode task outright: `hell-real-04` (DPLL(T) SMT solver) at 29/29. It also passes `hell-perf-03` (7.05x, ACID + Cahill SSI) and `hell-perf-04` (12.3x, sqlite3 audit) once measured over three passes. It still fails the succinct index (9.2x vs 25x), the RCSP router (1.8x), Raft joint consensus (1 test), the SSA compiler (3 tests) and the GADT typechecker (10 tests), and it is the most token-expensive cheap model tested, 281M tokens and **$9.56** for the suite. Use it when you want a cheap SMT/SQLite worker and can afford the turn count; keep a frontier parent for the architectural tasks.
 
 ### What Non-Frontier Models CAN Still Handle Reliably (Safe to Delegate)
 - **Single-protocol classic consensus & recovery:** Both `inkling-2-small` (100.0) and `hy4-flash` (88.1, -12 hygiene) implemented full **Raft Joint Consensus + Pre-Vote + ReadIndex** under 30-seed chaos. In a separate probe, `inkling-2-small` also repaired an **ARIES crash-recovery storage engine** across nested mid-recovery crashes (while `hy4-flash` failed fuzzy-checkpoint WAL truncation).
