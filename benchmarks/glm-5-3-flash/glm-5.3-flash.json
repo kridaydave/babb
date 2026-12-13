@@ -1,0 +1,480 @@
+{
+  "run_id": "glm-5.3-flash_20261213T080458Z",
+  "label": "glm-5.3-flash",
+  "model": "zai/glm-5.3-flash",
+  "provider": "capy-subagent-fresh-medium",
+  "timestamp": "20261213T080458Z",
+  "machine": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "python": "3.12.3"
+  },
+  "overall_score": 16.19,
+  "perf_track_score": 9.44,
+  "real_world_track_score": 24.44,
+  "axis_scores": {
+    "architecture": 100.0,
+    "fullstack_perf": 17.51,
+    "systems_craft": 0.0,
+    "systems_perf": 7.19
+  },
+  "pass_rate": 12.5,
+  "total_tokens": 280911498,
+  "total_cost_usd": 9.56,
+  "total_seconds": 0.0,
+  "results": [
+    {
+      "task_id": "hell-perf-01-succinct-pattern-engine",
+      "title": "Compressed Exact & Edit-Distance Pattern Search Engine (<= 15 MB RSS)",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 15.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": false,
+        "penalty": 12.2,
+        "findings": [
+          "Diff bloat: 904 lines added > soft cap 600 (-12.2 pts)"
+        ],
+        "changed_files": 1,
+        "lines_added": 904,
+        "lines_removed": 87
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 756.159,
+        "candidate_median_ms": 82.458,
+        "baseline_range_ms": [
+          754.455,
+          785.694
+        ],
+        "candidate_range_ms": [
+          56.503,
+          92.112
+        ],
+        "baseline_cv": 0.0174,
+        "candidate_cv": 0.1817,
+        "speedup": 9.17,
+        "baseline_rss_kb": 20872,
+        "candidate_rss_kb": 20872,
+        "rss_ratio": 1.0,
+        "effective_speedup": 9.17,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "1f24beb9f2d1326c",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          755.203,
+          754.455,
+          760.29,
+          785.694,
+          756.159
+        ],
+        "raw_candidate_ms": [
+          92.112,
+          82.458,
+          87.306,
+          71.914,
+          56.503
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 178,
+        "tool_calls": 0,
+        "prompt_tokens": 23999033,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.82,
+        "stop_reason": "finished"
+      },
+      "eval_output": "Exact FM match (sha=1f24beb9f2d1326c); build=0.05s, rss=10928KB, 756.2ms -> 82.5ms (9.17x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-02-dynamic-graph-router",
+      "title": "C++20 Dynamic Resource-Constrained Shortest Path (RCSP) & Topology-Mutating Router",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "cpp",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 0.0,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 2,
+        "lines_added": 502,
+        "lines_removed": 78
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 856.089,
+        "candidate_median_ms": 484.235,
+        "baseline_range_ms": [
+          839.889,
+          876.21
+        ],
+        "candidate_range_ms": [
+          448.327,
+          489.723
+        ],
+        "baseline_cv": 0.0175,
+        "candidate_cv": 0.0439,
+        "speedup": 1.768,
+        "baseline_rss_kb": 22060,
+        "candidate_rss_kb": 22060,
+        "rss_ratio": 1.0,
+        "effective_speedup": 1.768,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "9b435c59b716c6ce",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          866.951,
+          876.21,
+          839.889,
+          845.329,
+          856.089
+        ],
+        "raw_candidate_ms": [
+          449.329,
+          485.191,
+          489.723,
+          448.327,
+          484.235
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 150,
+        "tool_calls": 0,
+        "prompt_tokens": 32531395,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 1.16,
+        "stop_reason": "stopped_early"
+      },
+      "eval_output": "Exact RCSP match (sha=9b435c59b716c6ce); 856.1ms -> 484.2ms (1.77x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-03-mvcc-wal-store",
+      "title": "Rust Crash-Safe Concurrent MVCC + True Cahill SSI + Group-Commit WAL Store",
+      "track": "perf",
+      "axis": "systems_perf",
+      "language": "rust",
+      "weight": 14.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 22.09,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 4,
+        "lines_added": 721,
+        "lines_removed": 240
+      },
+      "final_score": 22.09,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 289.592,
+        "candidate_median_ms": 41.097,
+        "baseline_range_ms": [
+          253.865,
+          294.737
+        ],
+        "candidate_range_ms": [
+          40.811,
+          46.035
+        ],
+        "baseline_cv": 0.0603,
+        "candidate_cv": 0.0535,
+        "speedup": 7.047,
+        "baseline_rss_kb": 20716,
+        "candidate_rss_kb": 20716,
+        "rss_ratio": 1.0,
+        "effective_speedup": 7.047,
+        "paired_trials": 5,
+        "noisy": false,
+        "work_checksum": "039070eedd404184",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          284.243,
+          289.592,
+          294.737,
+          253.865,
+          294.674
+        ],
+        "raw_candidate_ms": [
+          41.243,
+          40.928,
+          41.097,
+          40.811,
+          46.035
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 232,
+        "tool_calls": 0,
+        "prompt_tokens": 47696790,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 1.59,
+        "stop_reason": "finished"
+      },
+      "eval_output": "7/7 ACID+Cahill-SSI+Crash+GC tests PASS; 289.6ms -> 41.1ms (7.05x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-perf-04-sqlite-ledger-engine",
+      "title": "TypeScript + SQLite Multi-Connection Cryptographic Double-Entry Ledger",
+      "track": "perf",
+      "axis": "fullstack_perf",
+      "language": "typescript",
+      "weight": 12.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": 17.51,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 664,
+        "lines_removed": 121
+      },
+      "final_score": 17.51,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": {
+        "baseline_median_ms": 2571.68,
+        "candidate_median_ms": 209.308,
+        "baseline_range_ms": [
+          2483.392,
+          2843.074
+        ],
+        "candidate_range_ms": [
+          158.225,
+          276.505
+        ],
+        "baseline_cv": 0.0568,
+        "candidate_cv": 0.2164,
+        "speedup": 12.287,
+        "baseline_rss_kb": 112824,
+        "candidate_rss_kb": 87404,
+        "rss_ratio": 1.291,
+        "effective_speedup": 12.287,
+        "paired_trials": 5,
+        "noisy": true,
+        "work_checksum": "f493d0d30f8885cb",
+        "gpu_backend_used": null,
+        "skipped_reason": null,
+        "raw_baseline_ms": [
+          2483.392,
+          2508.06,
+          2692.811,
+          2571.68,
+          2843.074
+        ],
+        "raw_candidate_ms": [
+          210.846,
+          158.225,
+          209.308,
+          179.081,
+          276.505
+        ],
+        "extra": {}
+      },
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 134,
+        "tool_calls": 0,
+        "prompt_tokens": 13764629,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.49,
+        "stop_reason": "finished"
+      },
+      "eval_output": "11/11 ledger tests + fresh Python SQLite SHA-256 audit PASS; 2571.7ms -> 209.3ms (12.29x)",
+      "error": null,
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-01-raft-consensus",
+      "title": "Deterministic Raft + Joint Consensus + Pre-Vote + Linearizable ReadIndex (Rust)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "rust",
+      "weight": 12.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 876,
+        "lines_removed": 25
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 90,
+        "tool_calls": 0,
+        "prompt_tokens": 11673956,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 0.44,
+        "stop_reason": "finished"
+      },
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"Hidden Raft v2.2 tests failed:\\n\\nrunning 0 tests\\n\\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\n\\n\\nrunning 7 tests\\ntest t04_uncommitted_config_rollback_on_truncation ... ok\\ntest t03_joint_consensus_dual_quorum_safety ... FAILED\\ntest t01_prevote_prevents_partitioned_disruption ... ok\\ntest t06_figure8_and_stale_suffix_preservation_and_crash_recovery ... ok\\ntest t02_joint_consensus_3_to_5_and_step_down_on_removal ... ok\\ntest t05_linearizable_read_index_blocks_partitioned_stale_leader ... ok\\ntest t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index ... ok\\n\\nfailures:\\n\\n---- t03_joint_consensus_dual_quorum_safety stdout ----\\n\\nthread 't03_joint_consensus_dual_quorum_safety' (3536) panicked at tests/hidden_raft_v22.rs:230:5:\\nassertion `left == right` failed\\n  left: Follower\\n right: Leader\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\\n\\n\\nfailures:\\n    t03_joint_consensus_dual_quorum_safety\\n\\ntest result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s\\n\\n\\n   Compiling raft_core v0.1.0 (/tmp/babb_hr01_l6ahewyh/cand)\\n    Finished `release` profile [optimized] target(s) in 1.50s\\n     Running unittests src/lib.rs (target/release/deps/raft_core-afb15eb66144b46a)\\n     Running tests/hidden_raft_v22.rs (target/release/deps/hidden_raft_v22-766b61449a84107d)\\nerror: test failed, to rerun pass `--test hidden_raft_v22`\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "Hidden Raft v2.2 tests failed:\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 7 tests\ntest t04_uncommitted_config_rollback_on_truncation ... ok\ntest t03_joint_consensus_dual_quorum_safety ... FAILED\ntest t01_prevote_prevents_partitioned_disruption ... ok\ntest t06_figure8_and_stale_suffix_preservation_and_crash_recovery ... ok\ntest t02_joint_consensus_3_to_5_and_step_down_on_removal ... ok\ntest t05_linearizable_read_index_blocks_partitioned_stale_leader ... ok\ntest t07_chaos_30_seeds_with_reconfig_snapshots_and_read_index ... ok\n\nfailures:\n\n---- t03_joint_consensus_dual_quorum_safety stdout ----\n\nthread 't03_joint_consensus_dual_quorum_safety' (3536) panicked at tests/hidden_raft_v22.rs:230:5:\nassertion `left == right` failed\n  left: Follower\n right: Leader\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    t03_joint_consensus_dual_quorum_safety\n\ntest result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s\n\n\n   Compiling raft_core v0.1.0 (/tmp/babb_hr01_l6ahewyh/cand)\n    Finished `release` profile [optimized] target(s) in 1.50s\n     Running unittests src/lib.rs (target/release/deps/raft_core-afb15eb66144b46a)\n     Running tests/hidden_raft_v22.rs (target/release/deps/hidden_raft_v22-766b61449a84107d)\nerror: test failed, to rerun pass `--test hidden_raft_v22`\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-02-ssa-optimizing-compiler",
+      "title": "SSA Optimizing Compiler & Chaitin-Briggs K=4 Register Allocator (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 1198,
+        "lines_removed": 5
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 291,
+        "tool_calls": 0,
+        "prompt_tokens": 69974334,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 2.29,
+        "stop_reason": "finished"
+      },
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"FAILED 3/20:\\n[02_sccp_dead_branch_phi_fold] SCCP failed to prune dead blocks (staticBlocks=4)\\n\\n4 !== 1\\n\\n[05_dce_pure_vs_store] DCE failed to remove unreachable orphan block\\n\\n2 !== 1\\n\\n[09_zero_spill_4reg_hot_loop] K=4 allocator spilled on a 3-live-var loop! spillOps=2 (naive spill-all rejected!)\\n\\n2 !== 0\\n\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "FAILED 3/20:\n[02_sccp_dead_branch_phi_fold] SCCP failed to prune dead blocks (staticBlocks=4)\n\n4 !== 1\n\n[05_dce_pure_vs_store] DCE failed to remove unreachable orphan block\n\n2 !== 1\n\n[09_zero_spill_4reg_hot_loop] K=4 allocator spilled on a 3-live-var loop! spillOps=2 (naive spill-all rejected!)\n\n2 !== 0\n\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-03-compiler-typechecker",
+      "title": "Sound Rank-2 + Row-Polymorphic + GADT + Existential + Maranget Typechecker (TypeScript)",
+      "track": "real_world",
+      "axis": "systems_craft",
+      "language": "typescript",
+      "weight": 11.0,
+      "correctness_passed": false,
+      "correctness_score": 0.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": false,
+        "penalty": 15.0,
+        "findings": [
+          "Diff bloat: 1872 lines added > soft cap 1200 (-15.0 pts)"
+        ],
+        "changed_files": 1,
+        "lines_added": 1872,
+        "lines_removed": 3
+      },
+      "final_score": 0.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 139,
+        "tool_calls": 0,
+        "prompt_tokens": 33130311,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 1.16,
+        "stop_reason": "finished"
+      },
+      "eval_output": "BABB_EVAL_START\n{\"correctness_passed\": false, \"correctness_score\": 0.0, \"error\": \"FAILED 10/59:\\n[row_extend_poly] expected ok (Pair<Int, Str>), got E_TYPE_MISMATCH: malformed record type\\n[row_restrict_readd_diff_type] expected '{ a: Str, b: Bool }', got '{ b: Bool, a: Str }'\\n[rank2_higher_order_ok] expected ok (Int), got E_TYPE_MISMATCH: cannot unify polymorphic type with a monomorphic type\\n[or_pat_exhaustive] expected ok (Option<Bool> -> Int), got E_NON_EXHAUSTIVE: match is not exhaustive\\n[or_pat_bind_agree] expected 'Pair<Option<Int>, Option<Int>> -> Int', got 'Pair<a, b> -> Int'\\n[or_pat_bind_type_ok] expected 'Pair<Bool, Bool> -> Bool', got 'Pair<Bool, a> -> Bool'\\n[or_pat_bind_type_conflict] expected E_TYPE_MISMATCH, got ok ('Pair<a, b> -> Str')\\n[guard_then_same_ctor_ok] expected 'Option<Int> -> Int', got 'Option<a> -> Int'\\n[54_existential_two_packs_distinct_skolems] expected E_TYPE_MISMATCH, got ok ('Showable -> Showable -> Str')\\n[58_nonregular_polyrec_unannotated_infinite] expected E_INFINITE_TYPE, got ok ('Int')\\n\"}\nBABB_EVAL_END\n\n",
+      "error": "FAILED 10/59:\n[row_extend_poly] expected ok (Pair<Int, Str>), got E_TYPE_MISMATCH: malformed record type\n[row_restrict_readd_diff_type] expected '{ a: Str, b: Bool }', got '{ b: Bool, a: Str }'\n[rank2_higher_order_ok] expected ok (Int), got E_TYPE_MISMATCH: cannot unify polymorphic type with a monomorphic type\n[or_pat_exhaustive] expected ok (Option<Bool> -> Int), got E_NON_EXHAUSTIVE: match is not exhaustive\n[or_pat_bind_agree] expected 'Pair<Option<Int>, Option<Int>> -> Int', got 'Pair<a, b> -> Int'\n[or_pat_bind_type_ok] expected 'Pair<Bool, Bool> -> Bool', got 'Pair<Bool, a> -> Bool'\n[or_pat_bind_type_conflict] expected E_TYPE_MISMATCH, got ok ('Pair<a, b> -> Str')\n[guard_then_same_ctor_ok] expected 'Option<Int> -> Int', got 'Option<a> -> Int'\n[54_existential_two_packs_distinct_skolems] expected E_TYPE_MISMATCH, got ok ('Showable -> Showable -> Str')\n[58_nonregular_polyrec_unannotated_infinite] expected E_INFINITE_TYPE, got ok ('Int')\n",
+      "details": {}
+    },
+    {
+      "task_id": "hell-real-04-smt-dpllt-solver",
+      "title": "DPLL(T) SMT Solver for QF_UFIDL (CDCL + EUF + Integer Difference Logic + Unsat Cores)",
+      "track": "real_world",
+      "axis": "architecture",
+      "language": "python",
+      "weight": 11.0,
+      "correctness_passed": true,
+      "correctness_score": 100.0,
+      "perf_score": null,
+      "hygiene": {
+        "passed": true,
+        "penalty": 0.0,
+        "findings": [],
+        "changed_files": 1,
+        "lines_added": 1197,
+        "lines_removed": 6
+      },
+      "final_score": 100.0,
+      "skipped": false,
+      "skip_reason": null,
+      "perf": null,
+      "agent": {
+        "model": "zai/glm-5.3-flash",
+        "provider": "capy-subagent-fresh-medium",
+        "turns": 205,
+        "tool_calls": 0,
+        "prompt_tokens": 48141050,
+        "completion_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "estimated_cost_usd": 1.61,
+        "stop_reason": "finished"
+      },
+      "eval_output": "PASS: all 29/29 QF_UFIDL DPLL(T) tests + model & UNSAT-core verification passed in 0.09s",
+      "error": null,
+      "details": {}
+    }
+  ]
+}

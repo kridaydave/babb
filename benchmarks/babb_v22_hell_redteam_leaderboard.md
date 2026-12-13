@@ -11,6 +11,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `oracle/reference` | **100.0** | 100.0 | 100.0 | 100.0% (8/8) | - | - | 0 |
 | `deepseek/deepseek-v4.1-flash-1017` | **21.57** | **0.4** | **47.4** | **25.0%** (2/8 >=50; 3/8 gates) | 833 | $3.19 | 0 |
+| `zai/glm-5.3-flash` | **16.19** | 9.44 | 24.44 | 12.5% (1/8) | 1419 | $9.56 | 0 |
 | `meta/muse-ember-1.1` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | **186** | **$0.31** | 0 |
 | `thinkingmachines/inkling-2-small` | **12.00** | 0.0 | 26.7 | 12.5% (1/8) | 662 | $6.03 | 0 |
 | `tencent/hy4-flash` | **10.57** | 0.0 | 23.5 | 12.5% (1/8) | 466 | $0.31 | 0 |
@@ -28,6 +29,21 @@
 | `hell-real-02-ssa-optimizing-compiler` | real_world | typescript | 11% | **100.0** | **0.0** (120t, $0.49) - 19/20 passed (missed only 03_sccp_loop_constant_phi; best unguided non-frontier pass count) | **0.0** (28t, $0.06) - 14/20 passed (failed 6/20; best non-frontier pass count) | **0.0** (82t, $0.63) - Failed 10/20 hidden compiler & regalloc tests | **0.0** (85t, $0.04) - Failed 8/20 hidden compiler & regalloc tests |
 | `hell-real-03-compiler-typechecker` | real_world | typescript | 11% | **100.0** | **0.0** (101t, $0.50) - 57/59 passed (96.6%; missed recursive_adt_tree and 58_nonregular_polyrec_unannotated_infinite) | **0.0** (25t, $0.06) - 55/59 passed (93.2%; missed row print order, 2 skolem error codes, and 2-pack distinctness) | **0.0** (70t, $0.68) - Runtime error on hidden 59-test GADT/Rank-2 suite | **0.0** (66t, $0.05) - Failed hidden 59-test GADT/Rank-2 suite |
 | `hell-real-04-smt-dpllt-solver` | real_world | python | 11% | **100.0** | **85.0** (217t, $0.86) - PASS 29/29 in 0.26s with sound UNSAT cores (-15 diff bloat at 1728 > 1200 lines; first non-frontier pass) | **0.0** (32t, $0.06) - 26/29 passed in 1.00s (0 unsound SATs, 0 timeouts; over-pruned 3 UNSAT cores) | **0.0** (383t, $4.12) - 15/29 passed (unsound UNSAT cores that are actually SAT + 20s timeouts) | **0.0** (123t, $0.09) - 26/29 passed (unsound SAT on idl_job_shop_unsat + 2 UNKNOWN on unanchored Nelson-Oppen) |
+
+## GLM 5.3 Flash Per-Task Breakdown
+
+`zai/glm-5.3-flash`, Capy subagent per task, 0 peeks, median of three full passes.
+
+| Task | Track | Score | Detail |
+| --- | --- | ---: | --- |
+| `hell-perf-01-succinct-pattern-engine` | perf | 0.00 | 9.17x, 100% exact, 904 added lines (-12.2 hygiene), below 25x gate |
+| `hell-perf-02-dynamic-graph-router` | perf | 0.00 | 1.77x, stopped early at 150 turns, below 7x gate |
+| `hell-perf-03-mvcc-wal-store` | perf | 22.09 | 7.05x, passed 7/7 ACID + Cahill SSI |
+| `hell-perf-04-sqlite-ledger-engine` | perf | 17.51 | 12.29x, passed sqlite3 audit, just above 11.5x gate |
+| `hell-real-01-raft-consensus` | real_world | 0.00 | 6/7 hidden tests; joint-consensus safety fails |
+| `hell-real-02-ssa-optimizing-compiler` | real_world | 0.00 | 17/20 hidden tests |
+| `hell-real-03-compiler-typechecker` | real_world | 0.00 | 49/59 hidden tests, 1872 added lines (-15 hygiene) |
+| `hell-real-04-smt-dpllt-solver` | real_world | 100.00 | PASS 29/29, sound UNSAT cores |
 
 ## Key Finding: Unguided Architecture Ceiling vs Guided Execution (BABB-Swarm)
 - **DeepSeek V4.1 Flash 1017** breaks the original `<= 15.0` non-frontier ceiling at **`21.57/100`** (first non-frontier model to pass `hell-real-04` 29/29 in 0.26s and first to clear a BABB v2.2 perf gate unguided on `hell-perf-01` at 31.38x / 7.9 MB RSS; plus 19/20 SSA, 57/59 GADT typechecker, 10.18x SQLite ledger, 4.87x RCSP, 4.56x MVCC with group-commit WAL). The tradeoff is verbosity and cost: **833 turns ($3.19, 141.0M tokens)** vs Ember's **186 turns ($0.31, 8.2M tokens)**.
